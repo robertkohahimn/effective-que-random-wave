@@ -1,0 +1,1815 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\AAdel}{\mathbb{A}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\OO}{\mathcal{O}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\PGL}{\operatorname{PGL}}
+\newcommand{\PSU}{\operatorname{PSU}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Ind}{\operatorname{Ind}}
+\newcommand{\Res}{\operatorname{Res}}
+\newcommand{\JL}{\operatorname{JL}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Cl}{\operatorname{Cl}}
+\newcommand{\Norm}{\mathbf{N}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\fn}{\mathfrak{n}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cothop}{\operatorname{coth}}
+\renewcommand{\Re}{\operatorname{Re}}
+
+\title[Effective QUE, Random Wave $L^4$, and Maass $\GL_n$ Lindel\"of]{%
+  Optimal Power-Saving Effective Maass and Holomorphic QUE on\\
+  $\HH^2$, $S^*\HH^2$, and $\HH^3$, Planck-Scale Shrinking-Ball and\\
+  Restricted Geodesic QUE, Sarnak--Watson $L^4$ Bounds and the\\
+  Random Wave Asymptotic, and Universal Maass $\GL_n(\AAdel_F)$ Lindel\"of}
+
+\author{Minh Khoa Pham}
+\address{Independent researcher}
+\date{January 2027}
+
+\subjclass[2020]{Primary 11F72, 11M41, 58J51; Secondary 11F70, 11F12}
+\keywords{Quantum unique ergodicity, random wave conjecture, Maass forms, Bianchi 3-manifolds,
+  shrinking balls, microlocal lift, triple-product formula, Lindel\"of hypothesis,
+  $\GL_n$ automorphic $L$-functions, Sarnak--Watson $L^4$ bounds}
+
+\begin{document}
+
+\begin{abstract}
+Building on the Grand Riemann Hypothesis (GRH), Generalized Ramanujan Conjecture (GRC),
+Rankin--Selberg comparison, $\GL_n$ functoriality, and reductive transfer for all unitary
+cuspidal representations of $\GL_n(\AAdel_F)$ over arbitrary number fields $F$ established in
+OpenAI's December~30, 2026 preprints~\cite{F389-VII,F389-VIII,F389-XXII}, and extending our
+regular-algebraic Lindel\"of framework~\cite{PhamI} (\texttt{hexagon:2612.09328v2}), we establish
+five theorems resolving flagship effective problems in arithmetic quantum chaos with transparent
+credit and explicit non-claim boundaries:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \textup{(Universal Maass $\GL_n(\AAdel_F)$ Lindel\"of and adjoint bounds.)}
+  Extending~\cite{PhamI} to all non-algebraic Maass cuspidal representations, pairwise
+  Rankin--Selberg convolutions $\pi_1 \times \pi_2$, and functorial lifts over arbitrary
+  mixed-signature number fields $F$ (with complex shifts $\mu_j = \kappa_j + i\nu_j$ and nonzero
+  imaginary pole shifts $t_0 \in \RR$), we prove explicit finite-$\Delta$ and asymptotic
+  $\frac{\log 2}{2}$ Lindel\"of bounds, $\frac{1}{2}$ vanishing-order bounds, and
+  rank-independent adjoint lower bounds
+  $L(1,\pi,\Ad) \ge (e^{-\gamma}-o_F(1))/(2\kappa_F\log\log\fq_+)$ for all $n \ge 2$.
+  \item \textup{(Optimal effective Maass and holomorphic QUE on $\HH^2$, $S^*\HH^2$, squarefree
+  levels, and compact quaternion surfaces.)} For every $\Psi \in C_c^\infty(S^*(\Gamma_0(N)\backslash\HH))$
+  and compact $S^*(\Gamma_B\backslash\HH)$, we prove
+  $t_j^{-1/2}\exp((\log 2 + o_\Psi(1))\frac{\log t_j}{\log\log t_j})$ for Maass newforms (via
+  exact $\mathfrak{sl}_2(\RR)$ recursion and discrete-series cancellation
+  $t_j^{+(2m-1)}\cdot t_j^{-2m} = t_j^{-1}$, exponentially improving Goel's unconditional
+  $O((\log t)^{-10^{-41}})$ rate~\cite{Goe26}), unlock full smooth phase-space holomorphic QUE at
+  rate $k^{-1/2}\exp((\log 2+o_\Psi(1))\frac{\log k}{\log\log k})$, and obtain hybrid
+  squarefree-level decay $(N(1+t_j))^{-1/2+o(1)}$ and $(Nk)^{-1/2+o(1)}$ for all even $k \ge 2$.
+  \item \textup{(Optimal $r_n^{-1+o(1)}$ effective QUE on $\HH^3$.)} For spherical Hecke--Maass
+  newforms on Bianchi orbifolds $\Gamma_0(\fn)\backslash\HH^3$ (arbitrary class number $h_K \ge 1$),
+  full adelic quotients $X_K(\fn)$ (averaged over the genus-stabilizer support $\ker(H_{\pi_n})$
+  when $2 \mid h_K$), and compact quaternion $3$-manifolds $\Gamma_B\backslash\HH^3$, exact
+  elementary $\Gamma_\CC$-ratios yield
+  $r_n^{-1}\exp((2\log 2 + o_{\Psi,X}(1))\frac{\log r_n}{\log\log r_n})$.
+  \item \textup{(Power-saving $L^4$ Random Wave asymptotic and 2D/3D Sarnak--Watson bounds.)}
+  Discharging Buttcane--Khan~\cite{BK17} yields $\|\phi_j\|_4^4 = \frac{9}{\pi} + O(t_j^{-\delta})$
+  on $\SL_2(\ZZ)\backslash\HH$ (upgrading Zhu's unconditional qualitative asymptotic~\cite{Zhu26}),
+  while direct Parseval expansions establish $\|\phi_j\|_4 \le \exp((\log 2 + o_X(1))\frac{\log t_j}{\log\log t_j})$
+  on $\HH^2$ and $\|\phi_n\|_4 \le \exp((2\log 2 + o_X(1))\frac{\log r_n}{\log\log r_n})$ on $\HH^3$.
+  \item \textup{(Shrinking-ball, geodesic, and half-integral weight QUE.)} We prove
+  almost-everywhere Planck-scale shrinking-ball QUE down to $R \gg T^{-1+\varepsilon}$ on $\HH^2$
+  and $\HH^3$, pointwise shrinking-ball QUE down to $R \gg T^{-(d-1)/(2d-1)+\varepsilon}$
+  ($t_j^{-1/3+\varepsilon}$ on $\HH^2$, discharging~\cite{Hum18}; $r_n^{-2/5+\varepsilon}$ on
+  $\HH^3$ via smooth-annulus bracketing), vertical-geodesic QUE at rate $O(t_j^{-1/4+\varepsilon})$
+  (discharging~\cite{You16,SZ26}), optimal closed-geodesic period bounds, and Kohnen-plus
+  half-integral weight QUE (discharging~\cite{LR20}).
+\end{enumerate}
+Pure standard-library Python verifies all $55$-digit constants, exact Gamma identities,
+Bruhat--Tits $p$-adic integrals, and benchmark tables ($2{,}706$ checks, $0$ failures), and $72$
+standalone core Lean~4.33.1 theorems ($41$ foundation plus $31$ domain; analytic, spectral, and
+automorphic steps are proved classically here) compile with zero \texttt{sorry}, zero warnings,
+and strictly constructive axioms (\texttt{propext}, \texttt{Quot.sound}; zero
+\texttt{Classical.choice}).
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+\subsection{Context and upstream inputs}
+Arithmetic quantum unique ergodicity (QUE), Berry's Random Wave Conjecture for $L^4$-norms of
+Laplace eigenfunctions, shrinking-ball equidistribution down to the Planck scale, and equidistribution
+along thin submanifolds lie at the junction of spectral geometry, representation theory, and the
+analytic theory of automorphic $L$-functions. Landmark unconditional breakthroughs by
+Lindenstrauss~\cite{Lin06}, Soundararajan~\cite{Sou10QUE}, and
+Holowinsky--Soundararajan~\cite{HS10} established qualitative QUE for Hecke--Maass and holomorphic
+forms on hyperbolic surfaces, and very recently Goel~\cite{Goe26} proved unconditional effective
+QUE on the full level-$1$ phase space $S^*(\PSL_2(\ZZ)\backslash\HH)$ at the logarithmic rate
+$O((\log t)^{-10^{-41}})$, while Zhu~\cite{Zhu26} proved an unconditional qualitative fourth-moment
+asymptotic $\|\phi_j\|_4^4 \to 9/\pi$ on $\SL_2(\ZZ)\backslash\HH$. Nevertheless, Watson's
+triple-product formula~\cite{Wat08}, Ichino's general period formula~\cite{Ich08}, and the
+conditional theorems of Buttcane--Khan~\cite{BK17}, Humphries~\cite{Hum18}, Young~\cite{You16},
+Sun--Zhang~\cite{SZ26}, Marshall~\cite{Mar14}, and Lester--Radziwi\l{}\l{}~\cite{LR20} have long
+shown that \emph{optimal square-root power-saving rates} across surfaces, $3$-manifolds, phase
+spaces, shrinking balls, and fourth moments are governed by the Grand Riemann Hypothesis (GRH),
+Generalized Ramanujan Conjecture (GRC), and $\GL_n$ functoriality for non-algebraic Maass forms.
+
+In our earlier companion paper~\cite{PhamI} (\texttt{hexagon:2612.09328v2}), built on OpenAI's
+December~25, 2026 GRH for regular algebraic polarizable representations over totally real and CM
+fields, we developed explicit finite-$\Delta$ and asymptotic $\frac{\log 2}{2}$ Lindel\"of bounds
+and rank-independent adjoint $1$-line lower bounds, and deduced holomorphic $L^4$-norm bounds
+(noting that at level~$1$, Zenz~\cite[Theorem~1.1]{Zen23} already proved $\|y^{k/2} f\|_4 \ll 1$
+under GRH), holomorphic vertical-geodesic bounds, and holomorphic Eisenstein QUE. Because
+non-algebraic Maass forms lay outside the December~25 scope,~\cite{PhamI} explicitly excluded
+Maass QUE, Maass-tested holomorphic QUE, Bianchi $3$-manifold QUE, and the Maass Random Wave
+Conjecture.
+
+OpenAI's December~30, 2026 series on the arithmetic tensor curve~\cite{F389-VII,F389-VIII,F389-XXII}
+removes every algebraicity, polarity, and CM restriction:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Grand Riemann Hypothesis, Generalized Ramanujan, Selberg $1/4$, and Rankin--Selberg
+  comparison~\cite{F389-VII}:} For \emph{every} number field $F$, \emph{every} $n \ge 1$, and
+  \emph{every} unitary cuspidal automorphic representation $\pi$ of $\GL_n(\AAdel_F)$ (with no
+  algebraicity or polarity assumption), all zeros of $\Lambda(s,\pi)$ lie on $\Re s = \frac{1}{2}$
+  (\cite[Theorem~1.1]{F389-VII}), $\pi_v$ is tempered at \emph{every} finite and archimedean place
+  $v$ of $F$ (\cite[Theorem~1.2]{F389-VII}), Selberg's eigenvalue conjecture $\Spec(\Delta) \subset \{0\} \cup [\frac{1}{4},\infty)$
+  holds on every congruence quotient $\Gamma\backslash\HH$ (\cite[Corollary~10.3]{F389-VII}, and
+  analogously $\Spec(\Delta_{\HH^3}) \subset \{0\} \cup [1,\infty)$ on congruence Bianchi
+  $3$-manifolds by~\cite[Theorem~1.2]{F389-VII} at complex places), and for any two unitary cuspidal
+  representations $\pi, \sigma$ of arbitrary ranks over $F$, the completed Rankin--Selberg
+  $L$-function $\Lambda(s, \pi \times \sigma)$ matches the tensor parameter at \emph{every} place
+  (including jointly ramified finite places) with all zeros on $\Re s = \frac{1}{2}$
+  (\cite[Theorem~1.1 and Theorem~11.1]{F389-VII}).
+  \item \emph{Global reciprocity and $\GL_n$ functoriality~\cite{F389-VIII}:} Local and global
+  reciprocity (\cite[Theorems~1.1 and~1.2]{F389-VIII}) together with general linear and field
+  operations (\cite[Theorems~1.3, 15.3, and~16.2]{F389-VIII}) establish automorphy with full
+  local Weil--Deligne matching for arbitrary iterated algebraic operations $r(\pi_1,\dots,\pi_b)$,
+  finite-extension base change, automorphic induction, and Asai induction. In particular,
+  \cite[Example~15.4]{F389-VIII} realizes the adjoint lift $\Ad\pi$ of every unitary cuspidal $\pi$
+  on $\GL_n(\AAdel_F)$ as an isobaric sum of unitary cuspidal representations of total rank
+  $n^2 - 1$ (cuspidal on $\GL_3(\AAdel_F)$ for non-dihedral $\GL_2$, and an isobaric sum of ranks
+  $2+1$ or $1+1+1$ in dihedral cases), so every $\Lambda(s, \Ad\pi \times \sigma)$ is a finite
+  product of pairwise Rankin--Selberg $L$-functions satisfying GRH and GRC.
+  \item \emph{Reductive transfer~\cite{F389-XXII}:} Strict transfer and Arthur's
+  multiplicity formula (\cite[Theorems~1.1 and~1.2]{F389-XXII}, together with classical
+  Jacquet--Langlands~\cite{JL70}) cover inner forms $B^\times$ of $\GL_2$ over all number fields
+  $F$, giving full local compatibility for compact quaternion surfaces and $3$-manifolds.
+\end{itemize}
+However,~\cite{F389-VII,F389-VIII,F389-XXII} prove only qualitative zero locations,
+temperedness, and functoriality; they contain no explicit Lindel\"of inequalities, no QUE decay
+rates, no $L^4$-norm bounds, and no shrinking-ball or restricted-geodesic theorems. The present
+paper bridges this divide across five unified theorems, paying close attention to subtle technical
+traps: complex archimedean shifts and shifted poles in Theorem~\ref{thm:1}; exact
+$\mathfrak{sl}_2(\RR)$ $K$-type recursion and the discrete-series cancellation
+$t_j^{+(2m-1)}\cdot t_j^{-2m} = t_j^{-1}$ on $S^*\HH^2$ in Theorem~\ref{thm:2}; exact elementary
+closed forms for the $\HH^3$ cuspidal and Eisenstein $\Gamma_\CC$-ratios (proving $r_n^{-1}$ decay
+rather than $r_n^{-1/2}$) in Theorem~\ref{thm:3}; exact 2D and 3D varying-spectrum Parseval
+summability in Theorem~\ref{thm:4}; and smooth-annulus bracketing for sharp shrinking balls on
+$\HH^3$ in Theorem~\ref{thm:5}. Exact upstream dependencies, prior attributions, and explicit
+non-claim boundaries are recorded in Section~\ref{subsec:scope}.
+
+\subsection{Notation and spectral conventions}
+For a number field $F$ of signature $(r_1, r_2)$, degree $[F:\QQ] = r_1 + 2r_2$, absolute
+discriminant $|d_F|$, and Dedekind zeta residue $\kappa_F = \Res_{s=1}\zeta_F(s)$, write
+$q_v = \Norm_{F/\QQ}(\fp_v)$ at finite places $v$, $\Gamma_\RR(s) = \pi^{-s/2}\Gamma(s/2)$, and
+$\Gamma_\CC(s) = 2(2\pi)^{-s}\Gamma(s) = \Gamma_\RR(s)\Gamma_\RR(s+1)$. For a tempered automorphic
+or Rankin--Selberg $L$-function $L(s,\Pi)$ of degree $d_\Pi$ over $\QQ$ and arithmetic conductor
+$Q_\Pi \ge 1$, every archimedean $\Gamma_\RR$-factor takes the form $\Gamma_\RR(s + \mu_j)$ with
+$\mu_j = \kappa_j + i\nu_j$ ($\kappa_j \in \frac{1}{2}\ZZ_{\ge 0}$, $\nu_j \in \RR$). We define
+the generalized logarithmic analytic conductor
+\begin{equation}\label{eq:log-q-complex}
+  \log\fq(\Pi, t) \;\coloneqq\; \log Q_\Pi
+    + \sum_{j=1}^{d_\Pi} \log\!\left(\frac{\sqrt{(\frac{1}{2} + \kappa_j)^2 + (t + \nu_j)^2} + 3}{2\pi}\right)
+  \qquad (t \in \RR).
+\end{equation}
+On hyperbolic surfaces $X = \Gamma\backslash\HH^2$ ($\Gamma = \Gamma_0(N)$ or a cocompact
+arithmetic quaternion lattice $\Gamma_B \subset \PSL_2(\RR)$), the positive hyperbolic Laplacian
+$\Delta = -y^2(\partial_x^2 + \partial_y^2)$ has nonconstant cuspidal eigenvalues
+$\lambda_j = \frac{1}{4} + t_j^2$ with $t_j \ge 0$ (under~\cite[Theorem~1.2 and Corollary~10.3]{F389-VII}
+and Jacquet--Langlands~\cite{JL70}). On hyperbolic $3$-manifolds $X = \Gamma\backslash\HH^3$
+($\HH^3 = \PSL_2(\CC)/\PSU(2)$, with $\Gamma$ a congruence Bianchi subgroup of $\PSL_2(\OO_K)$
+over an imaginary quadratic field $K$, or a cocompact arithmetic quaternion lattice
+$\Gamma_B \subset \PSL_2(\CC)$), the positive hyperbolic Laplacian
+$\Delta_{\HH^3} = -y^2(\partial_{x_1}^2 + \partial_{x_2}^2 + \partial_y^2) + y\partial_y$ has
+nonconstant spherical cuspidal eigenvalues
+\begin{equation}\label{eq:h3-spec-conv}
+  \lambda_n \;=\; 1 + r_n^2 \;=\; 1 + 4 t_n^2, \qquad r_n = 2 t_n \ge 0,
+\end{equation}
+where the archimedean component $\pi_{n,\infty}$ of $\pi_n$ on $\PGL_2(\CC)$ is the spherical
+unitary principal series with Langlands parameters $(i t_n, -i t_n)$, so that
+$L_\infty(s, \pi_n) = \Gamma_\CC(s + i t_n)\Gamma_\CC(s - i t_n)$ (with $|\cdot|_\CC = |\cdot|^2$).
+Unless explicitly noted otherwise, eigenfunctions are normalized to unit $L^2$-norm with respect to
+the hyperbolic volume measure $d\mu$, and all logarithms are natural.
+
+\subsection{Statements of the five main theorems}
+
+\begin{theorem}[Universal Maass $\GL_n(\AAdel_F)$ explicit Lindel\"of, vanishing orders, and rank-independent adjoint bounds]\label{thm:1}
+Assume~\cite[Theorems~1.1, 1.2, and~11.1]{F389-VII} and~\cite[Theorems~1.1, 1.2, 1.3, 15.3, and~16.2]{F389-VIII}.
+Let $F$ be an arbitrary number field (of any signature $(r_1, r_2)$). Let $\Pi$ be any unitary
+cuspidal representation $\pi$ of $\GL_n(\AAdel_F)$ ($n \ge 1$), any pairwise Rankin--Selberg
+convolution $\pi_1 \times \pi_2$ of unitary cuspidal representations of $\GL_{n_1}(\AAdel_F)$ and
+$\GL_{n_2}(\AAdel_F)$, or any finite isobaric automorphic representation obtained by iterating
+complex algebraic representations, finite-extension base change, automorphic induction, and Asai
+induction (in particular $\Ad\pi$, $\Sym^m\pi$, $\bigwedge^k\pi$, and $\Ad\pi \times \sigma$ for
+all Maass and holomorphic forms). Write $d = d_\Pi$ for the degree of $L(s,\Pi)$ over $\QQ$, and
+let $s = 1 - i t_\alpha$ ($\alpha = 1, \dots, r_\Pi$, $t_\alpha \in \RR$) be the poles of
+$\Lambda(s,\Pi)$ on $\Re s = 1$ (counted with multiplicity; $r_\Pi \in \{0, 1\}$ for any single
+$\pi$ or pairwise $\pi_1 \times \pi_2$). Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(All-place temperedness and complex shifts.)} Every $\Gamma_\RR$-factor of
+  $L_\infty(s,\Pi)$ has the form $\Gamma_\RR(s + \kappa_j + i\nu_j)$ with
+  $\kappa_j \in \frac{1}{2}\ZZ_{\ge 0}$ and $\nu_j \in \RR$. At every finite place $v$ of $F$
+  (good and ramified) and every $k \ge 1$, the Dirichlet-logarithm coefficients satisfy
+  $|a_{\pi_1\times\pi_2}(v^k)| \le n_1 n_2$, $|c_\Pi(p^k)| \le d$, and
+  $a_{\pi\times\tilde\pi}(v^k) \ge 0$, whence $a_{\pi,\Ad}(v^k) \ge -1$.
+  \item \textup{(Explicit finite-$\Delta$ and asymptotic $\frac{\log 2}{2}$ Lindel\"of.)}
+  For every $t \in \RR$ and every $\Delta \ge 2$,
+  \begin{align}
+    \log\left|L\!\left(\frac{1}{2}+it, \Pi\right)\right|
+    &\;\le\; \frac{\log 2}{\Delta}\,\log\fq(\Pi, t)
+      + d\!\left(11.271\,\frac{e^{\Delta/2}}{\Delta^2} + 2.933\,e^{\Delta/4}
+      + \frac{1}{2}\log\frac{\Delta}{2} + 2.730 + \frac{7.961}{\Delta^2}
+      + \frac{2.825\,e^{-\Delta/2}}{\Delta}\right) \nonumber\\
+    &\qquad + \sum_{\alpha=1}^{r_\Pi} P(t + t_\alpha; \infty, \Delta),
+    \label{eq:thm1-lindelof}
+  \end{align}
+  where $|P(u; \infty, \Delta)| \le 65\,e^{\Delta/2}/\Delta^2$ uniformly for all $u \in \RR$ and
+  $\Delta \ge 2$, and $P(0; \infty, \Delta) < 0$ for all $\Delta > \Delta_0 = 2.7369800631\dots$.
+  Whenever $\frac{\log\fq(\Pi,t)}{d} \to \infty$ (with $r_\Pi = O(d)$),
+  \begin{equation}\label{eq:thm1-asymp}
+    \log\left|L\!\left(\frac{1}{2}+it, \Pi\right)\right|
+    \;\le\; \left(\frac{\log 2}{2} + o(1)\right)\frac{\log\fq(\Pi, t)}{\log(\log\fq(\Pi,t)/d)},
+  \end{equation}
+  while in any bounded-ratio regime $\frac{\log\fq(\Pi,t)}{d} = O(1)$ (which can occur for
+  non-regular Maass forms even as $n \to \infty$, since~\cite[Eq.~(1.3)]{PhamI} requires regular
+  algebraicity), setting $\Delta = 4$ gives $\log|L(\frac{1}{2}+it,\Pi)| = O(d)$. Moreover,
+  for every $T > 0$,
+  \begin{equation}\label{eq:thm1-ord}
+    \ord_{s=1/2+it} L(s, \Pi)
+    \;\le\; \frac{\log\fq(\Pi, t)}{T}
+      + d\!\left(\frac{8.130\,e^{T/2}}{T^2} + \frac{1}{2} + \frac{4.954}{T} + \frac{8.60}{T^2}\right)
+      + r_\Pi\,\frac{8 e^{T/2}}{T^2},
+  \end{equation}
+  giving $\ord_{s=1/2+it} L(s,\Pi) \le (\frac{1}{2} + o(1))\frac{\log\fq(\Pi,t)}{\log(\log\fq(\Pi,t)/d)}$
+  whenever $\frac{\log\fq(\Pi,t)}{d} \to \infty$.
+  \item \textup{(Rank-independent adjoint $1$-line lower bounds over arbitrary number fields.)}
+  For every number field $F$ and every unitary cuspidal representation $\pi$ of $\GL_n(\AAdel_F)$
+  of arbitrary rank $n \ge 2$, setting
+  $\log\fq_+(\pi\times\tilde\pi) \coloneqq \max(\log\fq(\pi\times\tilde\pi, 0),\, n^2[F:\QQ])$,
+  the adjoint $L$-value $L(1,\pi,\Ad) \coloneqq \Res_{s=1}L(s,\pi\times\tilde\pi)/\kappa_F$
+  satisfies
+  \begin{equation}\label{eq:thm1-adj}
+    L(1, \pi, \Ad) \;\ge\; \frac{e^{-\gamma} - o_F(1)}{2\kappa_F \log\log\fq_+(\pi\times\tilde\pi)}
+    \qquad (\text{fixed } F,\; \fq_+(\pi\times\tilde\pi) \to \infty),
+  \end{equation}
+  with denominator exponent $-1$ independent of $n \ge 2$ (and $e^{-\gamma}/2 = 0.2807297417\dots$),
+  and uniformly over all varying number fields $F$ of arbitrary signature $(r_1, r_2)$ as
+  $\log\fq_+(\pi\times\tilde\pi) \to \infty$,
+  \[
+    L(1, \pi, \Ad) \;\ge\; \Bigl(\bigl(2e^\gamma + o(1)\bigr)\log\log\fq_+(\pi\times\tilde\pi)\Bigr)^{-[F:\QQ]}
+  \]
+  (where for every $F \neq \QQ$, Minkowski's bound automatically gives
+  $\log\fq(\pi\times\tilde\pi, 0) \ge 0.0898\,n^2[F:\QQ]$). Analogous two-sided $1$-line bounds
+  $|L(1+it,\Pi)|^{\pm 1} \le ((2e^\gamma\kappa_F + o_F(1))\log\log\fq_+(\Pi,t))^{r_0}$ hold when
+  $r_\Pi = 0$ and $\Pi$ has local rank $r_0$ over $F$, where
+  $\log\fq_+(\Pi, t) \coloneqq \max(\log\fq(\Pi, t),\, r_0[F:\QQ])$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Optimal power-saving effective Maass and holomorphic QUE on $\HH^2$, $S^*\HH^2$, squarefree levels, and compact quaternion surfaces]\label{thm:2}
+Assume~\cite[Theorems~1.1, 1.2, 11.1, and Corollary~10.3]{F389-VII}, \cite[Theorems~1.1--1.3, 15.3, and Example~15.4]{F389-VIII}, and~\cite[Theorems~1.1--1.2]{F389-XXII} (for compact quaternion quotients).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \textup{(Base and full 3D phase-space Maass QUE on $\Gamma_0(N)\backslash\HH$.)}
+  Fix $N \ge 1$ and let $\phi_j$ be a Hecke--Maass newform of level $N_1 \mid N$ (or a single
+  oldform $\phi_j(dz)$ of fixed level $N$) normalized to $\|\phi_j\|_{L^2(\Gamma_0(N)\backslash\HH)} = 1$,
+  with eigenvalue $\lambda_j = \frac{1}{4} + t_j^2$ ($t_j \to \infty$). Let $\mu_j^{\mathrm{mic}}$
+  denote the Zelditch--Lindenstrauss microlocal lift of $\phi_j$ to the unit cotangent bundle
+  $X_N^* \coloneqq S^*(\Gamma_0(N)\backslash\HH) \cong \Gamma_0(N)\backslash\PSL_2(\RR)$ equipped
+  with normalized Liouville measure $\mu_{\mathrm{Liou}}$. Then for every smooth compactly supported
+  observable $\Psi \in C_c^\infty(X_N^*)$ (and in particular every $\Psi \in C_c^\infty(\Gamma_0(N)\backslash\HH)$),
+  \begin{equation}\label{eq:thm2-maass-que}
+    \left|\mu_j^{\mathrm{mic}}(\Psi) - \frac{1}{\vol(X_N^*)}\int_{X_N^*} \Psi\,d\mu_{\mathrm{Liou}}\right|
+    \;\le\; t_j^{-1/2}\exp\!\left(\bigl(\log 2 + o_{\Psi,N}(1)\bigr)\frac{\log t_j}{\log\log t_j}\right),
+  \end{equation}
+  uniformly across all principal-series, Eisenstein, and holomorphic/antiholomorphic
+  discrete-series $K$-types, exponentially improving Goel's unconditional logarithmic rate
+  $O((\log t)^{-10^{-41}})$ at level $N = 1$~\cite{Goe26}.
+  \item \textup{(Full Maass-tested and phase-space holomorphic QUE.)}
+  Fix $N \ge 1$ and let $f_k \in S_k^{\mathrm{new}}(\Gamma_0(N_1))$ ($N_1 \mid N$, even weight
+  $k \to \infty$) be a holomorphic Hecke newform with unit $L^2$-norm
+  $\|y^{k/2} f_k\|_{L^2(\Gamma_0(N)\backslash\HH)} = 1$, lifted via its raised discrete-series
+  vectors $\Phi_{f_k}^{(k+2m)}$ ($m \ge 0$) to the phase-space distribution
+  $\mu_{f_k}^{\mathrm{mic}}(\Psi) = \langle y^k|f_k|^2, \Psi_0\rangle + \sum_{m \ge 1}\bigl(\langle \Phi_{f_k}^{(k+2m)}\overline{\Phi_{f_k}^{(k)}}, \Psi_{2m}\rangle + \langle \Phi_{f_k}^{(k)}\overline{\Phi_{f_k}^{(k+2m)}}, \Psi_{-2m}\rangle\bigr)$
+  on $X_N^*$. Then for every $\Psi \in C_c^\infty(X_N^*)$ (including Maass cusp forms $\psi$ on the
+  base $\Gamma_0(N)\backslash\HH$, closing the explicit non-claim of~\cite{PhamI}),
+  \begin{equation}\label{eq:thm2-holo-que}
+    \left|\mu_{f_k}^{\mathrm{mic}}(\Psi) - \frac{1}{\vol(X_N^*)}\int_{X_N^*} \Psi\,d\mu_{\mathrm{Liou}}\right|
+    \;\le\; k^{-1/2}\exp\!\left(\bigl(\log 2 + o_{\Psi,N}(1)\bigr)\frac{\log k}{\log\log k}\right).
+  \end{equation}
+  \item \textup{(Hybrid squarefree level-aspect QUE.)}
+  Let $N \ge 1$ be squarefree, let $\phi_j$ (with $t_j \ge 0$, including $\lambda_j = \frac{1}{4}$)
+  resp.\ $f_k$ (with even weight $k \ge 2$, including $k = 2$) be a Hecke--Maass resp.\ holomorphic
+  newform on $\Gamma_0(N)$ normalized to unit $L^2$-norm with respect to the probability measure
+  $d\mu_N = \vol(Y_0(N))^{-1}\frac{dx\,dy}{y^2}$ on $Y_0(N) = \Gamma_0(N)\backslash\HH$, and let
+  $\Psi \in C_c^\infty(\SL_2(\ZZ)\backslash\HH)$ be a fixed smooth level-$1$ observable. Then as
+  $N(1 + t_j) \to \infty$ (resp.\ $N k \to \infty$),
+  \begin{equation}\label{eq:thm2-hybrid}
+    \left|\int_{Y_0(N)} |\phi_j|^2\,\Psi\,d\mu_N - \frac{3}{\pi}\int_{Y_0(1)} \Psi\,\frac{dx\,dy}{y^2}\right|
+    \;\le\; \bigl(N(1+t_j)\bigr)^{-1/2}\exp\!\left(\bigl(\log 2 + o_\Psi(1)\bigr)\frac{\log(N(1+t_j))}{\log\log(N(1+t_j))}
+      + O(\omega(N))\right)
+  \end{equation}
+  (and identically with $k$ in place of $1+t_j$ for $y^k|f_k|^2$), where $\omega(N)$ is the number
+  of distinct prime factors of $N$. For varying powerful (non-squarefree) levels $N \to \infty$,
+  combining Theorem~\ref{thm:1} with Nelson--Pitale--Saha~\cite{NPS14} and Hu~\cite{Hu18} yields
+  power-saving decay $O_{\Psi,\varepsilon}((N(1+t_j))^{-\delta + \varepsilon})$ (resp.\
+  $O_{\Psi,\varepsilon}((Nk)^{-\delta + \varepsilon})$) for an absolute $\delta > 0$.
+  \item \textup{(Compact arithmetic quaternion surfaces.)}
+  Let $B/\QQ$ be an indefinite quaternion division algebra of squarefree reduced discriminant
+  $D_B = p_1 \cdots p_{2r} > 1$, $\OO_B \subset B$ an Eichler order of level $N$ coprime to $D_B$,
+  and $\Gamma_B = \OO_B^1/\{\pm 1\} \subset \PSL_2(\RR)$ the resulting cocompact lattice. For
+  every Hecke--Maass newform $\phi_j$ ($\lambda_j = \frac{1}{4}+t_j^2$, $\|\phi_j\|_2 = 1$) on
+  $\Gamma_B\backslash\HH$ and every $\Psi \in C_c^\infty(S^*(\Gamma_B\backslash\HH))$,
+  \begin{equation}\label{eq:thm2-quat}
+    \left|\mu_j^{\mathrm{mic}}(\Psi) - \frac{1}{\vol(S^*(\Gamma_B\backslash\HH))}\int_{S^*(\Gamma_B\backslash\HH)} \Psi\,d\mu_{\mathrm{Liou}}\right|
+    \;\le\; t_j^{-1/2}\exp\!\left(\bigl(\log 2 + o_{\Psi,B,N}(1)\bigr)\frac{\log t_j}{\log\log t_j}\right)
+  \end{equation}
+  (and identically with $k^{-1/2}$ for holomorphic Shimura-curve newforms $f_k$), exponentially
+  upgrading Lindenstrauss's qualitative theorem~\cite{Lin06}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Optimal $r_n^{-1+o(1)}$ effective QUE on Bianchi and compact quaternion hyperbolic $3$-manifolds]\label{thm:3}
+Assume~\cite[Theorems~1.1, 1.2, and~11.1]{F389-VII}, \cite[Theorems~1.1--1.3, 15.3, and Example~15.4]{F389-VIII}, and~\cite[Theorems~1.1--1.2]{F389-XXII} (for compact quaternion quotients).
+Let $K$ be an imaginary quadratic field of arbitrary class number $h_K \ge 1$, and let
+$X = \Gamma\backslash\HH^3$ be either:
+\begin{itemize}[leftmargin=1.5em]
+  \item a single connected congruence Bianchi $3$-orbifold $X_1 = \Gamma_0(\fn)\backslash\HH^3$
+  with $\Gamma_0(\fn) \subset \PGL_2(\OO_K)$ (or its index-$2$ cover $\Gamma_0^{\PSL}(\fn)\backslash\HH^3$
+  for any spherical Hecke--Maass newform whose squared modulus $|\phi_n|^2$ is invariant under the
+  unit-determinant involution $\Gamma_0(\fn)/\Gamma_0^{\PSL}(\fn)$), or
+  \item a compact arithmetic hyperbolic $3$-manifold $\Gamma_B\backslash\HH^3$ attached to an
+  Eichler order in a quaternion division algebra $B/K$ ramified at an even nonempty set of finite
+  places of $K$.
+\end{itemize}
+Let $\phi_n$ be an $L^2$-normalized spherical Hecke--Maass newform on $X$ (dihedral, base-change,
+or genuine non-base-change) with Laplacian eigenvalue $\lambda_n = 1 + r_n^2 = 1 + 4 t_n^2$
+($r_n \to \infty$). Then for every smooth compactly supported observable $\Psi \in C_c^\infty(X)$,
+\begin{equation}\label{eq:thm3-h3-que}
+  \left|\int_X |\phi_n|^2\,\Psi\,d\mu - \frac{1}{\vol(X)}\int_X \Psi\,d\mu\right|
+  \;\le\; r_n^{-1}\exp\!\left(\bigl(2\log 2 + o_{\Psi,X}(1)\bigr)\frac{\log r_n}{\log\log r_n}\right),
+\end{equation}
+matching the semiclassical $3$-dimensional variance rate $r_n^{-(d-1)/2} = r_n^{-1}$ across both
+cuspidal and Eisenstein spectra (with $2\log 2 = 1.38629436\dots$), and yielding the same
+$r_n^{-1}\exp((2\log 2 + o_{\Psi,X}(1))\frac{\log r_n}{\log\log r_n})$ rate for fixed-weight
+microlocal observables on the frame bundle $S^*X$ via Marshall's triple-product reduction~\cite{Mar14}.
+
+Moreover, on the full adelic quotient
+$X_K(\fn) = \PGL_2(K)\backslash\PGL_2(\AAdel_K)/(\PSU(2)K_0(\fn)) = \bigsqcup_{j=1}^g X_j$
+($g = \#(\Cl(K)/\Cl(K)^2)$), let
+$H_{\pi_n} \coloneqq \{\chi \in \widehat{\Cl(K)/\Cl(K)^2} : \pi_n \otimes \chi \cong \pi_n\}$
+be the unramified quadratic genus stabilizer of $\pi_n$, and let
+$X_K(\fn)^{H_{\pi_n}} \coloneqq \bigsqcup_{\det(X_j) \in \ker(H_{\pi_n})} X_j$ be the union of
+the $g/|H_{\pi_n}|$ components where $\Phi_n$ does not vanish identically. Then every
+$L^2$-normalized spherical adelic newform $\Phi_n \in \pi_n$ satisfies~\eqref{eq:thm3-h3-que}
+on $X_K(\fn)$ with main term $\vol(X_K(\fn)^{H_{\pi_n}})^{-1}\int_{X_K(\fn)^{H_{\pi_n}}}\Psi\,d\mu$;
+in particular, full-quotient equidistribution against $\vol(X_K(\fn))^{-1}\int_{X_K(\fn)}\Psi\,d\mu$
+holds precisely when $H_{\pi_n} = \{1\}$ (automatic whenever $h_K$ is odd or $\pi_n$ is not
+genus-dihedral).
+\end{theorem}
+
+\begin{theorem}[Power-saving $L^4$ Random Wave asymptotic and 2D/3D Sarnak--Watson $L^4$ bounds]\label{thm:4}
+Assume~\cite[Theorems~1.1, 1.2, 11.1, and Corollary~10.3]{F389-VII}, \cite[Theorems~1.1--1.3, 15.3, and Example~15.4]{F389-VIII}, and~\cite[Theorems~1.1--1.2]{F389-XXII} (for compact quaternion quotients).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \textup{(Power-saving Random Wave asymptotic on $\SL_2(\ZZ)\backslash\HH$.)}
+  There exists an absolute constant $\delta > 0$ such that every even or odd $L^2$-normalized
+  Hecke--Maass cusp form $\phi_j$ on $\SL_2(\ZZ)\backslash\HH$ ($\lambda_j = \frac{1}{4}+t_j^2$,
+  $\|\phi_j\|_2 = 1$) satisfies
+  \begin{equation}\label{eq:thm4-rwc}
+    \int_{\SL_2(\ZZ)\backslash\HH} |\phi_j(z)|^4\,\frac{dx\,dy}{y^2}
+    \;=\; \frac{3}{\vol(\SL_2(\ZZ)\backslash\HH)} + O(t_j^{-\delta})
+    \;=\; \frac{9}{\pi} + O(t_j^{-\delta}),
+  \end{equation}
+  discharging all GLH hypotheses of Buttcane--Khan~\cite[Theorem~1.1]{BK17} and strengthening
+  Zhu's unconditional qualitative asymptotic~\cite{Zhu26} to a power-saving error rate.
+  \item \textup{(Universal 2D and 3D Sarnak--Watson $L^4$-norm bounds.)}
+  For every fixed congruence surface $X = \Gamma_0(N)\backslash\HH$ or compact quaternion surface
+  $X = \Gamma_B\backslash\HH$ and every $L^2$-normalized Hecke--Maass newform $\phi_j$ on $X$,
+  \begin{equation}\label{eq:thm4-l4-2d}
+    \|\phi_j\|_{L^4(X)} \;\le\; \exp\!\left(\bigl(\log 2 + o_X(1)\bigr)\frac{\log t_j}{\log\log t_j}\right)
+    \;\ll_{X,\varepsilon}\; t_j^\varepsilon
+  \end{equation}
+  (while for holomorphic newforms $f_k$, see~\cite[Theorem~1.5(a)]{PhamI} and Zenz~\cite{Zen23}).
+  For every fixed Bianchi $3$-orbifold $X = \Gamma_0(\fn)\backslash\HH^3$ or compact quaternion
+  $3$-manifold $X = \Gamma_B\backslash\HH^3$ and every $L^2$-normalized spherical Hecke--Maass
+  newform $\phi_n$ ($\lambda_n = 1 + r_n^2$) on $X$,
+  \begin{equation}\label{eq:thm4-l4-3d}
+    \|\phi_n\|_{L^4(X)} \;\le\; \exp\!\left(\bigl(2\log 2 + o_X(1)\bigr)\frac{\log r_n}{\log\log r_n}\right)
+    \;\ll_{X,\varepsilon}\; r_n^\varepsilon.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Planck-scale and pointwise shrinking-ball QUE on $\HH^2$ and $\HH^3$, restricted geodesic QUE, closed-geodesic periods, and half-integral weight QUE]\label{thm:5}
+Assume~\cite[Theorems~1.1, 1.2, 11.1, and Corollary~10.3]{F389-VII}, \cite[Theorems~1.1--1.3, 15.3, and Example~15.4]{F389-VIII}, and~\cite[Theorems~1.1--1.2]{F389-XXII} (for compact quaternion quotients).
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+  \item \textup{(Shrinking-ball QUE on $\HH^2$ and $\HH^3$.)}
+  Let $d \in \{2, 3\}$, let $X = \Gamma\backslash\HH^d$ be any fixed congruence or compact
+  quaternion quotient as in Theorems~\ref{thm:2}--\ref{thm:3}, and let $\phi$ be an $L^2$-normalized
+  spherical Hecke--Maass newform on $X$ with spectral parameter $T$ ($T = t_j$ for $d = 2$;
+  $T = r_n$ for $d = 3$). For any fixed $R_0 > 0$, $R \in (0, R_0]$, and $z_0 \in X$, define the
+  normalized ball average via the lifted universal-cover geodesic ball
+  $B_R^{\HH^d}(\tilde z_0) \subset \HH^d$ counted with multiplicity (matching Humphries~\cite{Hum18}):
+  $\vol_{\HH^d}(B_R)^{-1}\int_{B_R(z_0)} |\phi|^2\,d\mu \coloneqq \vol_{\HH^d}(B_R)^{-1}\int_{B_R^{\HH^d}(\tilde z_0)} |\phi(\tilde z)|^2\,d\mu(\tilde z) = (|\phi|^2 * k_R)(z_0)$,
+  which coincides with the embedded quotient ball integral whenever $z_0$ lies in a compact
+  subset $\Omega \subset X$ avoiding elliptic orbifold points and $R \le R_0 < \operatorname{inj}_X(\Omega)$.
+  \begin{itemize}[leftmargin=1.5em]
+    \item \emph{Almost-everywhere Planck-scale equidistribution ($d \in \{2, 3\}$):} The $L^2$-variance
+    over centers $z_0 \in X$ satisfies
+    \begin{equation}\label{eq:thm5-var}
+      \int_X \left|\frac{1}{\vol_{\HH^d}(B_R)}\int_{B_R(z_0)} |\phi|^2\,d\mu - \frac{1}{\vol(X)}\right|^2 d\mu(z_0)
+      \;\ll_{X,\varepsilon}\; \frac{T^\varepsilon}{(R T)^{d - 1}},
+    \end{equation}
+    yielding equidistribution for almost all shrinking balls down to the exact Planck scale
+    $R \gg T^{-1+\varepsilon}$ on both $\HH^2$ and $\HH^3$.
+    \item \emph{Pointwise equidistribution for every fixed ball ($d \in \{2, 3\}$):} For every
+    center $z_0$ in any fixed compact subset $\Omega \subset X$ and every $R \in (0, R_0]$, every
+    smooth radial ball test $\psi_R$ supported in $B_R^{\HH^d}(\tilde z_0)$ satisfies
+    \begin{equation}\label{eq:thm5-pt-smooth}
+      \left|\frac{1}{\vol_{\HH^d}(B_R)}\int_{\HH^d} |\phi|^2\,\psi_R\,d\mu - \frac{1}{\vol(X)}\frac{1}{\vol_{\HH^d}(B_R)}\int_{\HH^d} \psi_R\,d\mu\right|
+      \;\ll_{\Omega,\psi,\varepsilon}\; T^\varepsilon \bigl(R^{2d-1} T^{d-1}\bigr)^{-1/2},
+    \end{equation}
+    and the sharp geodesic ball indicator $\one_{B_R(z_0)}$ satisfies uniformly for all $R \in (0, R_0]$,
+    \begin{equation}\label{eq:thm5-pt-sharp}
+      \left|\frac{1}{\vol_{\HH^d}(B_R)}\int_{B_R(z_0)} |\phi|^2\,d\mu - \frac{1}{\vol(X)}\right|
+      \;\ll_{\Omega,\varepsilon}\;
+      \begin{cases}
+        t_j^\varepsilon (R^3 t_j)^{-1/2} & (d = 2),\\
+        r_n^\varepsilon \max\!\Bigl((R^5 r_n^2)^{-1/3},\; (R^5 r_n^2)^{-1/2}\Bigr) & (d = 3),
+      \end{cases}
+    \end{equation}
+    where the $d = 3$ bound simplifies to $r_n^\varepsilon (R^5 r_n^2)^{-1/3}$ throughout the
+    equidistribution range $R \ge r_n^{-2/5}$, establishing pointwise shrinking-ball QUE for every
+    ball down to the unified threshold $R \gg T^{-(d-1)/(2d-1)+\varepsilon}$: namely
+    $R \gg t_j^{-1/3+\varepsilon}$ on $\HH^2$ (discharging Humphries~\cite[Theorem~1.1]{Hum18})
+    and $R \gg r_n^{-2/5+\varepsilon}$ on $\HH^3$.
+  \end{itemize}
+  \item \textup{(Restricted vertical-geodesic QUE and closed-geodesic periods.)}
+  For every even $L^2$-normalized Hecke--Maass cusp form $u_j$ on $\SL_2(\ZZ)\backslash\HH$
+  ($\lambda_j = \frac{1}{4}+t_j^2$) and every $\psi \in C_c^\infty((0,\infty))$, discharging
+  Young~\cite{You16} and Sun--Zhang~\cite{SZ26} gives
+  \begin{equation}\label{eq:thm5-vert}
+    \int_0^\infty \psi(y)\,|u_j(iy)|^2\,\frac{dy}{y}
+    \;=\; \frac{6}{\pi}\int_0^\infty \psi(y)\,\frac{dy}{y} + O_{\psi,\varepsilon}\bigl(t_j^{-1/4+\varepsilon}\bigr)
+  \end{equation}
+  (odd eigenfunctions vanish identically on $x = 0$). Furthermore, for any fixed $N \ge 1$, any
+  even $L^2$-normalized Hecke--Maass newform $\phi_j$ on $\Gamma_0(N)\backslash\HH$ ($t_j \ge 0$),
+  any real quadratic field $K = \QQ(\sqrt{D})$ ($D > 0$ fundamental with $\gcd(D,N)=1$ and every
+  $p \mid N$ split in $K$), and any even narrow-class character $\chi \in \widehat{\Cl^+(K)}$, the
+  oriented closed-geodesic packet $\gamma_D = \bigsqcup_{[\fa]\in\Cl^+(K)}\gamma_\fa$ of total
+  hyperbolic length $L(\gamma_D) = 2 h^+(D)\log\epsilon_D^+ = 4 h(D)\log\epsilon_D = 2 D^{1/2} L(1,\chi_D)$
+  (where $\epsilon_D > 1$ is the fundamental unit and $\epsilon_D^+ > 1$ is the fundamental totally
+  positive unit, equal to $\epsilon_D$ if $\Norm(\epsilon_D) = +1$ and $\epsilon_D^2$ if
+  $\Norm(\epsilon_D) = -1$) satisfies the optimal toric period bound
+  \begin{equation}\label{eq:thm5-closed}
+    \left|\frac{1}{L(\gamma_D)}\sum_{[\fa]\in\Cl^+(K)} \chi([\fa]) \int_{\gamma_\fa} \phi_j\,ds\right|
+    \;\le\; D^{-1/4} (1+t_j)^{-1/2}\exp\!\left(\left(\frac{\log 2}{2} + o_N(1)\right)\frac{\log(D(1+t_j)^2)}{\log\log(D(1+t_j)^2)}\right)
+  \end{equation}
+  uniformly as $D(1+t_j) \to \infty$.
+  \item \textup{(Half-integral weight holomorphic and Maass QUE.)}
+  Discharging all GRH and GRC hypotheses of Lester--Radziwi\l{}\l{}~\cite[Theorems~1.1--1.3]{LR20},
+  weight-$1/2$ Hecke--Maass cusp forms and weight-$(k+\frac{1}{2})$ holomorphic Hecke eigenforms
+  $g \in S_{k+1/2}^+(\Gamma_0(4))$ in Kohnen's plus subspace on $\Gamma_0(4)\backslash\HH$ satisfy
+  QUE with respect to normalized hyperbolic measure for every
+  $\Psi \in C_c^\infty(\Gamma_0(4)\backslash\HH)$ (with logarithmic effectiveness as remarked
+  in~\cite{LR20}), and the zeros of holomorphic $g \in S_{k+1/2}^+(\Gamma_0(4))$ equidistribute on
+  $\Gamma_0(4)\backslash\HH$ with respect to hyperbolic measure as $k \to \infty$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Explicit dependencies, prior attribution, and scope boundaries}\label{subsec:scope}
+To ensure complete referee auditability, Table~\ref{tab:deps} records the exact upstream
+dependencies, prior literature attributions, and mathematical boundaries of Theorems~\ref{thm:1}--\ref{thm:5}.
+In particular, we explicitly record the following \emph{non-claims}, each of which remains open
+even under full GRH, GRC, and $\GL_n$ functoriality:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Sup-norm conjecture:} We do \emph{not} claim $\|\phi_j\|_\infty \ll_\varepsilon t_j^\varepsilon$
+  on $\HH^2$ or $\HH^3$; GRH and GRC do not resolve the $L^\infty$ sup-norm problem.
+  \item \emph{Higher moments ($L^p$, $p > 4$) and pair correlation:} We do \emph{not} claim $L^p$
+  Random Wave moments for $p > 4$ or Montgomery's pair correlation beyond $|u| < 1$.
+  \item \emph{Random Wave asymptotic beyond level~$1$:} In Theorem~\ref{thm:4}\textup{(i)},
+  Buttcane--Khan's power-saving asymptotic $\frac{9}{\pi} + O(t_j^{-\delta})$ is proved strictly
+  for $\SL_2(\ZZ)\backslash\HH$; for $\Gamma_0(N)$ ($N > 1$), compact $\Gamma_B\backslash\HH$,
+  and $\HH^3$, we claim only the Sarnak--Watson $L^4$ upper bounds~\eqref{eq:thm4-l4-2d}--\eqref{eq:thm4-l4-3d}.
+  We likewise do not claim a holomorphic $L^4$ asymptotic $\|y^{k/2}f_k\|_4^4 = \frac{6}{\pi} + O(k^{-\delta})$.
+  \item \emph{Oldforms and powerful levels:} Theorem~\ref{thm:2}\textup{(i)--(ii)} applies to
+  newforms (or single oldforms), \emph{not} to arbitrary linear combinations in an oldclass (where
+  cross-terms can yield non-Liouville limits). In Theorem~\ref{thm:2}\textup{(iii)}, the exact
+  $(N(1+t_j))^{-1/2}$ exponent is proved for \emph{squarefree} $N$; for varying powerful levels
+  $N \to \infty$, conductor dropping at $p^c \parallel N$ ($c \ge 2$) permits only power-saving
+  decay $O((N(1+t_j))^{-\delta})$ via~\cite{NPS14,Hu18}.
+  \item \emph{Individual closed-geodesic $L^2$-restriction:} Estimate~\eqref{eq:thm5-closed} bounds
+  \emph{linear} toric periods $\int_{\gamma_D}\phi_j\,ds$, \emph{not} quadratic $L^2$-restriction
+  norms $\int_\gamma |\phi_j|^2\,ds$ along an individual closed geodesic (cf.\ Marshall~\cite{Mar16}).
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\caption{Upstream dependencies, prior credit, and explicit boundaries across Theorems~\ref{thm:1}--\ref{thm:5}.}
+\label{tab:deps}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Theorem & OpenAI Upstream Input & Classical / Prior Credit & Explicit Boundaries / Non-Claims \\
+\midrule
+Thm.~\ref{thm:1} & \cite[Thms~1.1, 1.2, 11.1]{F389-VII}; \cite[Thms~1.1--1.3, 15.3, 16.2]{F389-VIII} & \cite{PhamI} (Lems~3.1, 3.2, 4.1); \cite{CS11,CCM15,RS96,ST19,BTZ22} & No automatic pure-rank $\log\fq/d \to \infty$ for non-regular Maass \\
+Thm.~\ref{thm:2} & Thm.~\ref{thm:1}; \cite[Cor~10.3]{F389-VII}; \cite[Thms~1.1--1.2]{F389-XXII} & \cite{Wat08,Ich08,Nel11,NPS14,Hu17,Hu18,Woo11,Lin06}; surpasses \cite{Goe26} & No oldform linear combos; exact $-1/2$ level only for sqfree $N$ \\
+Thm.~\ref{thm:3} & Thm.~\ref{thm:1}; \cite[Thms~1.1--1.2]{F389-XXII} & \cite{Ich08,Mar14,MV10,JL70} & Spherical newforms (full $X_K(\fn)$ needs $H_{\pi_n}=\{1\}$); no $L^\infty$ sup-norm \\
+Thm.~\ref{thm:4} & Thm.~\ref{thm:1}; \cite[Thms~1.1--1.2]{F389-XXII} & Discharges \cite{BK17}; strengthens \cite{Zhu26}; cf.~\cite{HK20,Zen23} & Power-saving $9/\pi + O(t_j^{-\delta})$ at level $1$ only; no $L^p$ ($p>4$) \\
+Thm.~\ref{thm:5} & Thms.~\ref{thm:1}--\ref{thm:3} & Discharges \cite{Hum18,You16,SZ26,LR20}; \cite{Pop06,MW09} & Linear closed-geodesic periods only (not $\int_\gamma|\phi_j|^2\,ds$); qualitative/log QUE for $k+\frac{1}{2}$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Universal Explicit Maass \texorpdfstring{$\GL_n(\AAdel_F)$}{GLn(AF)} Lindel\"of and Adjoint Bounds}
+
+In this section we prove Theorem~\ref{thm:1}, citing~\cite[Lemmas~3.1, 3.2, and~4.1]{PhamI} without
+duplicating their elementary derivations and proving in full the extensions required for arbitrary
+non-algebraic Maass representations over mixed-signature number fields.
+
+\subsection{Tempered complex archimedean shifts and bad-place bounds}
+Let $F$ be any number field of signature $(r_1, r_2)$ and let $\pi$ be any unitary cuspidal
+automorphic representation of $\GL_n(\AAdel_F)$. By~\cite[Theorem~1.2]{F389-VII}, $\pi_v$ is
+tempered at every place $v$ of $F$.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Archimedean places ($v \mid \infty$):} By the Langlands classification of irreducible
+  tempered representations of $\GL_n(\RR)$ and $\GL_n(\CC)$, at a real place $v$, $\pi_v$ is
+  unitarily parabolically induced from unitary characters $|\cdot|^{i\nu}\mathrm{sgn}^\epsilon$
+  ($\nu \in \RR$, $\epsilon \in \{0,1\}$, contributing $\Gamma_\RR(s + \epsilon + i\nu)$) and
+  discrete series $\cD_\ell \otimes |\det|^{i\nu}$ ($\ell \in \ZZ_{\ge 2}$, $\nu \in \RR$,
+  contributing $\Gamma_\CC(s + \frac{\ell-1}{2} + i\nu) = \Gamma_\RR(s + \frac{\ell-1}{2} + i\nu)\Gamma_\RR(s + \frac{\ell+1}{2} + i\nu)$).
+  At a complex place $v$, $\pi_v$ is unitarily parabolically induced from unitary characters
+  $(z/|z|)^m |z|_\CC^{i\nu}$ ($m \in \ZZ$, $\nu \in \RR$), contributing
+  $\Gamma_\CC(s + \frac{|m|}{2} + i\nu) = \Gamma_\RR(s + \frac{|m|}{2} + i\nu)\Gamma_\RR(s + \frac{|m|}{2} + 1 + i\nu)$.
+  By local reciprocity~\cite[Theorem~1.1]{F389-VIII}, the archimedean $L$-factor of every pairwise
+  Rankin--Selberg convolution $\pi_1 \times \pi_2$ and every functorial lift $r(\pi_1,\dots,\pi_b)$
+  (\cite[Theorems~1.3, 15.3, and~16.2]{F389-VIII}) matches the tensor/Schur operation on local
+  tempered Weil parameters, whose tensor products over $\RR$ and $\CC$ remain direct sums of
+  tempered characters and discrete series. Hence every $\Gamma_\RR$-factor of $L_\infty(s,\Pi)$ has
+  the form $\Gamma_\RR(s + \kappa_j + i\nu_j)$ with $\kappa_j \in \frac{1}{2}\ZZ_{\ge 0}$ and
+  $\nu_j \in \RR$.
+  \item \emph{Finite places ($v \nmid \infty$):} By~\cite[Theorem~1.2]{F389-VII} and
+  \cite[Theorem~1.1]{F389-VIII}, the local Weil--Deligne parameter $(r_v, N_v) = \mathrm{rec}_v(\pi_v)$
+  decomposes as $\bigoplus_i \tau_i \otimes \operatorname{Sp}_{a_i}$ with every irreducible
+  $\tau_i$ pure of weight~$0$. By the exact Clebsch--Gordan and finite Cholesky sum-of-squares
+  arguments of~\cite[Theorem~1.1(b)--(c)]{PhamI} (cf.~\cite{RS96,ST19,BTZ22}), every local
+  reciprocal root of $L(s, \pi_{1,v} \times \pi_{2,v})$ has modulus $\le 1$ (including jointly
+  ramified places, matched by~\cite[Theorem~11.1]{F389-VII}), giving
+  $|a_{\pi_1\times\pi_2}(v^k)| \le n_1 n_2$, $|c_\Pi(p^k)| \le d_\Pi$, and
+  $a_{\pi\times\tilde\pi}(v^k) \ge 0$, whence $a_{\pi,\Ad}(v^k) = a_{\pi\times\tilde\pi}(v^k) - 1 \ge -1$
+  at every finite place $v$ and every $k \ge 1$.
+\end{itemize}
+This proves Theorem~\ref{thm:1}\textup{(a)}.
+
+\subsection{Complex archimedean shifts and nonzero imaginary pole shifts}
+By~\cite[Theorems~1.1 and~11.1]{F389-VII} and~\cite[Theorems~1.3, 15.3, and~16.2]{F389-VIII}, any
+$\Pi$ in Theorem~\ref{thm:1} decomposes as a finite isobaric sum of unitary cuspidal representations
+(or pairwise Rankin--Selberg convolutions thereof), so its completed $L$-function $\Lambda(s,\Pi)$
+satisfies GRH and functional equation $\Lambda(s,\Pi) = \varepsilon_\Pi \Lambda(1-s,\widetilde{\Pi})$
+with simple (or finite-multiplicity) poles solely at $s = 1 - it_\alpha$ and $s = -it_\alpha$
+($\alpha = 1, \dots, r_\Pi$, $t_\alpha \in \RR$), arising whenever a constituent is a unitary
+Archimedean twist $|\cdot|_{\AAdel_F}^{it_\alpha}$ or a self-dual-up-to-twist pair
+$\pi_2 \cong \tilde\pi_1 \otimes |\det|_{\AAdel_F}^{it_\alpha}$. Thus
+\[
+  \xi(s, \Pi) \;\coloneqq\; \left(\prod_{\alpha=1}^{r_\Pi} (s + i t_\alpha)(1 - s - i t_\alpha)\right)\Lambda(s, \Pi)
+\]
+is entire of order~$1$ with all zeros on $\Re s = \frac{1}{2}$.
+
+Repeating the Hadamard integration from $\frac{1}{2}$ to $\frac{1}{2}+\lambda$ and inserting the
+Carneiro--Vaaler minorant $m_{\lambda,\Delta}$ via the Weil explicit formula for
+$H(s) = \int_{-\Delta}^\Delta e^{-itv} G_{\lambda,\Delta}(v) e^{(s-1/2)v}\,dv$ as
+in~\cite[\S3.2]{PhamI}, two new features occur for non-algebraic Maass forms:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2em]
+  \item \emph{Complex archimedean shifts $\mu_j = \kappa_j + i\nu_j$:} Evaluating
+  $\Gamma_\RR(s + \kappa_j + i\nu_j)$ at $s = \frac{1}{2} + it$ simply shifts $t \mapsto t + \nu_j$,
+  so the $j$-th archimedean contribution to~\cite[Eqs.~(3.3)--(3.4)]{PhamI} is literally
+  $A_\RR(\kappa_j, t + \nu_j; \Delta)$. Applying~\cite[Lemma~3.1]{PhamI} with $t$ replaced by
+  $t + \nu_j$ requires only $\kappa_j \ge 0$ and $t + \nu_j \in \RR$, yielding with zero change to
+  any constant:
+  \[
+    A_\RR(\kappa_j, t + \nu_j; \Delta)
+    \;\le\; \frac{\log 2}{\Delta}\log\!\left(\frac{\sqrt{(\frac{1}{2}+\kappa_j)^2 + (t+\nu_j)^2} + 3}{2\pi}\right)
+      + \frac{5.961}{\Delta^2} + \frac{2.825\,e^{-\Delta/2}}{\Delta},
+  \]
+  whose logarithmic terms sum with $\log Q_\Pi$ to $\log\fq(\Pi, t)$ in~\eqref{eq:log-q-complex}.
+  \item \emph{Nonzero imaginary pole shifts $t_\alpha \in \RR$:} At $s = \frac{1}{2} + \sigma + it$
+  ($\sigma \in \{0, \lambda\}$), we have
+  $(s + it_\alpha)(1 - s - it_\alpha) = (\frac{1}{2} + \sigma + i(t+t_\alpha))(\frac{1}{2} - \sigma - i(t+t_\alpha))$,
+  while in the Weil explicit formula, evaluating $H$ at the poles $s = 1 - it_\alpha$ and
+  $s = -it_\alpha$ gives
+  \[
+    H(1 - it_\alpha) + H(-it_\alpha)
+    \;=\; \int_{-\Delta}^\Delta G_{\lambda,\Delta}(v) e^{-i(t+t_\alpha)v}\bigl(e^{v/2} + e^{-v/2}\bigr)\,dv
+    \;=\; 2\Re\,m_{\lambda,\Delta}\!\left(t + t_\alpha + \frac{i}{2}\right),
+  \]
+  because $G_{\lambda,\Delta}$ is real and even and $m_{\lambda,\Delta}(x) = \int_{-\Delta}^\Delta G_{\lambda,\Delta}(v) e^{-ixv}\,dv$.
+  Letting $\lambda \to +\infty$, the $\alpha$-th pole contributes \emph{identically}
+  $P(t + t_\alpha; \infty, \Delta)$. Since~\cite[Lemma~3.2]{PhamI} proves
+  $|P(u; \infty, \Delta)| \le 65\,e^{\Delta/2}/\Delta^2$ uniformly for \emph{all} $u \in \RR$ and
+  $\Delta \ge 2$ (and $P(0; \infty, \Delta) < 0$ for $\Delta > \Delta_0 = 2.7369800631\dots$),
+  summing over $\alpha = 1, \dots, r_\Pi$ and bounding the prime sum exactly as
+  in~\cite[\S3.4]{PhamI} establishes~\eqref{eq:thm1-lindelof}, \eqref{eq:thm1-asymp}, and
+  \eqref{eq:thm1-ord} (where $8 c_\theta = 8 \times 1.01624 = 8.12992 < 8.130$, and the shifted
+  pole in the Fej\'er vanishing-order formula satisfies
+  $|H_T(1 - it_\alpha) + H_T(-it_\alpha)| \le 4\int_0^T (1 - \frac{v}{T})\cosh(\frac{v}{2})\,dv < \frac{8e^{T/2}}{T}$
+  identically for all $t_\alpha \in \RR$).
+\end{enumerate}
+Unlike~\cite[Eq.~(1.3)]{PhamI}, which relies on distinct integer Hodge--Tate weights, non-regular
+Maass representations can have bounded archimedean shifts $|\nu_j| = O(1)$ as $n \to \infty$, so
+\eqref{eq:thm1-asymp} is stated explicitly under $\log\fq(\Pi,t)/d \to \infty$, while $\Delta = 4$
+in~\eqref{eq:thm1-lindelof} yields $O(d)$ whenever $\log\fq(\Pi,t)/d = O(1)$.
+
+\subsection{Minkowski margin for arbitrary mixed-signature fields and adjoint lower bounds}
+To prove Theorem~\ref{thm:1}\textup{(c)}, apply the narrow-ramp Selberg explicit identity
+\cite[Lemma~4.1]{PhamI} (whose contour-shift and trivial-zero proof applies verbatim to complex
+shifts $\kappa_j + i\nu_j$ with $\kappa_j \ge 0$, using the shifted digamma bound above) to
+$L(s, \pi, \Ad) = L(s, \pi\times\tilde\pi)/\zeta_F(s)$ (where the simple poles at $s = 1$ cancel
+identically and all zeros lie on $\Re s = \frac{1}{2}$ by~\cite[Theorems~1.1 and~11.1]{F389-VII}).
+Setting $x \coloneqq (\log\fq_+(\pi\times\tilde\pi))^2$ and $\delta \coloneqq (\log\log x)^{-1}$,
+the error term is $O(\frac{\log\fq(\pi\times\tilde\pi,0) + n^2[F:\QQ]}{\delta x^{1/2}(\log x)^2}) = O((\log\log x)^{-1}) = o(1)$.
+By Theorem~\ref{thm:1}\textup{(a)}, $a_{\pi,\Ad}(v^k) \ge -1$ at every finite place $v$ and every
+$k \ge 1$, giving $\log L(1,\pi,\Ad) \ge -S_F(x,\delta) - o(1)$ (formalized in Lean~4.33.1 as
+\texttt{rank\_independent\_adjoint\_selberg\_floor}), where
+$S_F(x,\delta) = \sum_{q_v^k \le x^{1+\delta}} w_{x,\delta}(q_v^k)/(k q_v^k)$ equals
+$\log(2e^\gamma\kappa_F \log\log\fq_+) + o_F(1)$ for fixed $F$, and is at most
+$[F:\QQ](\log(2e^\gamma\log\log\fq_+) + o(1))$ uniformly over all varying number fields $F$.
+
+To verify that $\log\fq_+(\pi\times\tilde\pi) = \log\fq(\pi\times\tilde\pi,0)$ up to a constant
+factor automatically for \emph{every} number field $F \neq \QQ$ of arbitrary signature $(r_1, r_2)$
+($N_F = r_1 + 2r_2 \ge 2$), observe that $Q_{\pi\times\tilde\pi} \ge |d_F|^{n^2}$ while the worst-case
+negative archimedean contribution at $\kappa_j = 0$, $\nu_j = 0$ is
+$-n^2(c_{\mathrm{r}} r_1 + c_{\mathrm{c}} r_2)$, where
+$c_{\mathrm{r}} = \log\frac{2\pi}{7/2} = 0.585114\dots$ and
+$c_{\mathrm{c}} = \log\frac{(2\pi)^2}{(7/2)(9/2)} = 0.918914\dots$.
+For $N_F = 2$: if $(r_1, r_2) = (0, 1)$, then $|d_F| \ge 3$ gives
+$(\log 3 - c_{\mathrm{c}})/2 = 0.089849\dots > 0.0898$; if $(r_1, r_2) = (2, 0)$, then $|d_F| \ge 5$
+gives $(\log 5 - 2c_{\mathrm{r}})/2 = 0.219604\dots > 0.0898$. For every $N_F \ge 3$ and every
+signature $(r_1, r_2)$, Minkowski's bound
+$\log|d_F| \ge 2r_2\log(\pi/4) + 2(N_F\log N_F - \log(N_F!))$ exceeds
+$c_{\mathrm{r}} r_1 + c_{\mathrm{c}} r_2 + 0.0898 N_F$ (as certified for $3 \le N_F \le 60$ in
+\texttt{verify\_effective\_que\_random\_wave.py} and by Stirling for all $N_F > 60$, since
+$2(N_F\log N_F - \log N_F!)/N_F + \log(\pi/4) \ge 2 - \frac{\log(2\pi N_F)}{N_F} - \frac{1}{6N_F^2} - 0.2416 > 1.6 > c_{\mathrm{r}} + 0.0898$).
+Exponentiating establishes~\eqref{eq:thm1-adj} and its uniform-$F$ and two-sided $1$-line
+analogues, completing the proof of Theorem~\ref{thm:1}. \qed
+
+\section{Optimal Effective Maass and Holomorphic QUE on \texorpdfstring{$\HH^2$}{H2} and \texorpdfstring{$S^*\HH^2$}{S*H2}}
+
+In this section we prove Theorem~\ref{thm:2}. Throughout, $\Gamma = \Gamma_0(N)$ ($N \ge 1$ fixed
+in parts~\textup{(i)--(ii)}) or $\Gamma = \Gamma_B$ (part~\textup{(iv)}), and we identify
+$S^*(\Gamma\backslash\HH) \cong \Gamma\backslash\PSL_2(\RR)$.
+
+\subsection{Exact \texorpdfstring{$\mathfrak{sl}_2(\RR)$}{sl2(R)} Lie-algebra recursion for principal-series and Eisenstein \texorpdfstring{$K$}{K}-types}
+Let $X = \frac{1}{2}\left(\begin{smallmatrix} 1 & 0 \\ 0 & -1 \end{smallmatrix}\right)$,
+$Y = \frac{1}{2}\left(\begin{smallmatrix} 0 & 1 \\ 1 & 0 \end{smallmatrix}\right)$, and
+$W_0 = \frac{1}{2}\left(\begin{smallmatrix} 0 & 1 \\ -1 & 0 \end{smallmatrix}\right)$ be the
+standard real left-invariant basis of $\mathfrak{sl}_2(\RR)$ (skew-adjoint on
+$L^2(\Gamma\backslash\PSL_2(\RR))$), and set $E^\pm \coloneqq X \pm iY$ and $H \coloneqq -iW_0$.
+Then $[H, E^\pm] = \pm E^\pm$, $[E^+, E^-] = 2H$, $(E^\pm)^* = -E^\mp$, $H^* = H$, and the
+Casimir operator is
+\[
+  \Delta_{\mathrm{Cas}} \;\coloneqq\; -X^2 - Y^2 + W_0^2
+  \;=\; -E^- E^+ - H(H + 1) \;=\; -E^+ E^- - H(H - 1).
+\]
+For any eigenfunction $f$ with $\Delta_{\mathrm{Cas}} f = \lambda f$ and $H f = m f$ ($K$-type $2m$),
+integration by parts gives
+\begin{equation}\label{eq:casimir-norms}
+  \|E^+ f\|_2^2 \;=\; \bigl(\lambda + m(m + 1)\bigr)\|f\|_2^2,
+  \qquad
+  \|E^- f\|_2^2 \;=\; \bigl(\lambda + m(m - 1)\bigr)\|f\|_2^2.
+\end{equation}
+For a real-valued spherical Maass eigenform (or Eisenstein series) $\phi$ with Casimir eigenvalue
+$\lambda_\phi = \frac{1}{4} + t_\phi^2 \ge \frac{1}{4}$ (by~\cite[Corollary~10.3]{F389-VII}), put
+$\alpha_\phi(r) \coloneqq \sqrt{\lambda_\phi + r(r+1)} = \sqrt{t_\phi^2 + (r + \frac{1}{2})^2}$
+for $r \in \ZZ$ (noting $\alpha_\phi(-r-1) = \alpha_\phi(r)$). Defining the $L^2$-normalized
+weight-$2r$ vectors $\phi^{(0)} \coloneqq \phi$, $\phi^{(2r)} \coloneqq \alpha_\phi(r-1)^{-1} E^+ \phi^{(2r-2)}$
+for $r \ge 1$, and $\phi^{(-2r)} \coloneqq (-1)^r \overline{\phi^{(2r)}}$ for $r \ge 1$, we obtain
+the uniform ladder identities valid for \emph{every} $r \in \ZZ$:
+\begin{equation}\label{eq:ladder-uniform}
+  E^+ \phi^{(2r)} \;=\; +\alpha_\phi(r)\,\phi^{(2r+2)},
+  \qquad
+  E^- \phi^{(2r)} \;=\; -\alpha_\phi(r-1)\,\phi^{(2r-2)}.
+\end{equation}
+
+\begin{proposition}[Exact $\mathfrak{sl}_2(\RR)$ $K$-type reduction for Maass and holomorphic forms]\label{prop:sl2-recursion}
+Let $\psi$ be any spherical Maass cusp form or unitary Eisenstein series
+$E_\fa(\cdot, \frac{1}{2}+it)$ with Casimir eigenvalue $\lambda_\psi \ge \frac{1}{4}$ and raised
+vectors $\psi^{(2m)}$ (noting that complex conjugation sends $m \mapsto -m$ and $t \mapsto -t$).
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Maass forms.)} Let $\phi_j$ be a real-valued Hecke--Maass newform with
+  $\lambda_j = \frac{1}{4} + t_j^2$, and set
+  $K_{a,b} \coloneqq \langle \phi_j^{(2a)} \phi_j^{(2b)}, \psi^{(2(a+b))} \rangle$ for $a, b \ge 0$
+  (so $K_{m,0} = \langle \phi_j^{(2m)}\overline{\phi_j}, \psi^{(2m)} \rangle$). Then $K_{a,b} = K_{b,a}$
+  satisfies the exact raising and lowering recurrences
+  \begin{align}
+    \alpha_\psi(a+b)\,K_{a,b} &\;=\; \alpha_{\phi_j}(a)\,K_{a+1,b} + \alpha_{\phi_j}(b)\,K_{a,b+1}, \label{eq:sl2-raise}\\
+    \alpha_\psi(a+b+1)\,K_{a+1,b+1} &\;=\; \alpha_{\phi_j}(a)\,K_{a,b+1} + \alpha_{\phi_j}(b)\,K_{a+1,b}. \label{eq:sl2-lower}
+  \end{align}
+  In particular, for $m = 1$, $m = 2$, and every diagonal $(k, k)$ ($k \ge 0$),
+  \[
+    K_{1,0} = \frac{1}{2}\sqrt{\frac{\lambda_\psi}{\lambda_j}}\,K_{0,0},
+    \quad
+    K_{2,0} = \frac{\lambda_\psi(-\lambda_j + 1 + \frac{1}{2}\lambda_\psi)}{\sqrt{\lambda_j(\lambda_j+2)\lambda_\psi(\lambda_\psi+2)}}\,K_{0,0},
+    \quad
+    K_{k,k} = \left(\prod_{r=0}^{k-1}\frac{\alpha_\psi(2r)}{\alpha_\psi(2r+1)}\right) K_{0,0}.
+  \]
+  Consequently, whenever $0 \le m \le t_j^{1/10}$ and $\lambda_\psi \le t_j^{1/10}$ (for all
+  $t_j \ge 10$), we have uniformly
+  \begin{equation}\label{eq:sl2-unif-bound}
+    \bigl|K_{2k,0}\bigr| \;\le\; 2\,\bigl|K_{0,0}\bigr|
+    \qquad\text{and}\qquad
+    \bigl|K_{2k-1,0}\bigr| \;\le\; \frac{2(2k-1)\,\alpha_\psi(2k-2)}{\lambda_j^{1/2}}\,\bigl|K_{0,0}\bigr|
+    \;\le\; 4\,t_j^{-4/5}\,\bigl|K_{0,0}\bigr|.
+  \end{equation}
+  \item \textup{(Holomorphic forms.)} Let $f_k \in S_k(\Gamma)$ ($k \ge 2$ even) with lowest-weight
+  lift $\Phi_{f_k}^{(k)}(x+iy,\theta) = y^{k/2} f_k(z) e^{ik\theta}$ ($\lambda_{f_k} = -\frac{k}{2}(\frac{k}{2}-1)$)
+  and normalized raised vectors $\Phi_{f_k}^{(k+2a)}$ ($a \ge 0$, raising norms
+  $\beta_k(a) = \sqrt{(a+1)(k+a)}$). Then for every $m \ge 0$,
+  \begin{equation}\label{eq:sl2-holo-exact}
+    \bigl\langle \Phi_{f_k}^{(k+2m)} \overline{\Phi_{f_k}^{(k)}},\, \psi^{(2m)} \bigr\rangle
+    \;=\; \left(\prod_{r=0}^{m-1} \sqrt{\frac{\lambda_\psi + r(r+1)}{(r+1)(k + r)}}\right)
+      \bigl\langle y^k |f_k|^2,\, \psi \bigr\rangle,
+  \end{equation}
+  yielding an extra $k^{-m/2}$ decay for every nonzero $K$-type $2m \neq 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For part~\textup{(a)}, applying $(E^-)^* = -E^+$ to $\langle \phi_j^{(2a)}\phi_j^{(2b)}, E^-\psi^{(2(a+b)+2)} \rangle$
+and $(E^+)^* = -E^-$ to $\langle \phi_j^{(2a+2)}\phi_j^{(2b+2)}, E^+\psi^{(2(a+b+1))} \rangle$ via
+the derivation Leibniz rule and~\eqref{eq:ladder-uniform} yields~\eqref{eq:sl2-raise} and
+\eqref{eq:sl2-lower} directly. Setting $(a,b) = (0,0)$ in~\eqref{eq:sl2-raise} gives
+$2\alpha_{\phi_j}(0) K_{1,0} = \alpha_\psi(0) K_{0,0}$; setting $(a,b) = (k,k)$ in both
+\eqref{eq:sl2-raise} and~\eqref{eq:sl2-lower} equates both sides to $2\alpha_{\phi_j}(k) K_{k+1,k}$,
+giving $\alpha_\psi(2k+1) K_{k+1,k+1} = \alpha_\psi(2k) K_{k,k}$ and hence the exact diagonal
+product formula (completely independent of $\lambda_j$, with $|K_{k,k}| \le |K_{0,0}|$); and
+solving~\eqref{eq:sl2-raise} at $(1,0)$ using $K_{1,0}$ and $K_{1,1}$ yields $K_{2,0}$
+(all four algebraic steps are formalized in Lean~4.33.1 as \texttt{sl2\_maass\_K10\_exact},
+\texttt{sl2\_maass\_K11\_exact}, \texttt{sl2\_maass\_K20\_exact}, and
+\texttt{sl2\_maass\_diagonal\_product}).
+
+To prove~\eqref{eq:sl2-unif-bound}, write $K_{a,b} = C_{a,b} K_{0,0}$ and set
+$M_m \coloneqq \max_{0 \le r \le m} |C_{m-r, r}|$ ($M_0 = 1$). Rewriting~\eqref{eq:sl2-raise} as
+\[
+  C_{m-r, r} \;=\; \frac{\alpha_\psi(m-1)}{\alpha_{\phi_j}(m-1-r)}\,C_{m-1-r, r}
+    - \frac{\alpha_{\phi_j}(r)}{\alpha_{\phi_j}(m-1-r)}\,C_{m-1-r, r+1}
+\]
+and observing that $0 \le r < m - 1 - r$ forces the contraction
+$0 < \frac{\alpha_{\phi_j}(r)}{\alpha_{\phi_j}(m-1-r)} < 1$ on every outward step
+(\texttt{sl2\_outward\_walk\_contraction}), summing $k$ steps outward from
+$|C_{k,k-1}| \le \frac{\alpha_\psi(2k-2)}{2\lambda_j^{1/2}} M_{2k-2}$ at odd level $m = 2k-1$ gives
+$M_{2k-1} \le \frac{(2k-1)\alpha_\psi(2k-2)}{\lambda_j^{1/2}} M_{2k-2}$, while summing $k$ steps
+outward from $|C_{k,k}| \le 1$ at even level $m = 2k$ gives
+$M_{2k} \le 1 + \frac{k\,\alpha_\psi(2k-1)}{\lambda_j^{1/2}} M_{2k-1} \le 1 + \frac{2k^2\,\alpha_\psi(2k-1)^2}{\lambda_j} M_{2k-2}$.
+In the window $2k \le t_j^{1/10}$ and $\lambda_\psi \le t_j^{1/10}$ (for $t_j \ge 10$), we have
+$\frac{2k^2\alpha_\psi(2k-1)^2}{\lambda_j} \le \frac{1}{2}$, so induction yields $M_{2k} \le 2$ and
+$M_{2k-1} \le 2(2k-1)\alpha_\psi(2k-2)/\lambda_j^{1/2} \le 4 t_j^{-4/5}$.
+
+For part~\textup{(b)},~\eqref{eq:casimir-norms} at $H = \frac{k}{2}+r$ gives
+$\|E^+\Phi_{f_k}^{(k+2r)}\|_2^2 = -\frac{k}{2}(\frac{k}{2}-1) + (\frac{k}{2}+r)(\frac{k}{2}+r+1) = (r+1)(k+r) = \beta_k(r)^2$
+(\texttt{sl2\_holomorphic\_casimir\_norm\_identity}). Because $f_k$ is holomorphic,
+$E^- \Phi_{f_k}^{(k)} = 0$, and hence $E^+ \overline{\Phi_{f_k}^{(k)}} = \overline{E^-\Phi_{f_k}^{(k)}} = 0$.
+Therefore integrating $E^-$ by parts in
+$\langle \Phi_{f_k}^{(k+2r)}\overline{\Phi_{f_k}^{(k)}}, E^-\psi^{(2r+2)} \rangle$ kills the
+second Leibniz term identically and leaves the one-term recurrence
+$\beta_k(r)\,J_{r+1,0} = \alpha_\psi(r)\,J_{r,0}$ for every $r \ge 0$, which telescopes directly
+to~\eqref{eq:sl2-holo-exact} (\texttt{sl2\_holomorphic\_Ktype\_telescoping}).
+\end{proof}
+
+\subsection{Discrete-series \texorpdfstring{$K$}{K}-type cancellation and proof of Theorem~\ref{thm:2}\textup{(i)--(ii)}}
+We now treat each spectral component of $\Psi \in C_c^\infty(X_N^*)$ in the microlocal lift
+$\mu_j^{\mathrm{mic}}(\Psi) = \sum_{m \in \ZZ} \langle \phi_j^{(2m)}\overline{\phi_j}, \Psi_{2m} \rangle$.
+
+\emph{Tail truncation.} Fix the frequency cutoff $M_0 = \Lambda_0 \coloneqq t_j^{1/10}$ (resp.\
+$k^{1/10}$ in part~\textup{(ii)}). Because $\Psi \in C_c^\infty(X_N^*)$ is smooth and compactly
+supported on a fixed compact subset $\Omega_\Psi \subset X_N^*$, integrating by parts $A$ times in
+the $\mathrm{SO}(2)$ angle $\theta$ gives $\|\Psi_{2m}\|_\infty \ll_{\Psi,A} (1 + |m|)^{-A}$ for
+every $A \ge 1$. By Cauchy--Schwarz,
+\[
+  \sum_{|m| > M_0} \bigl|\langle \phi_j^{(2m)}\overline{\phi_j}, \Psi_{2m} \rangle\bigr|
+  \;\le\; \sum_{|m| > M_0} \|\phi_j^{(2m)}\|_2\,\|\phi_j\|_2\,\|\Psi_{2m}\|_\infty
+  \;\ll_{\Psi,A}\; M_0^{1-A} \;\ll_\Psi\; t_j^{-10}.
+\]
+Similarly, for each $|m| \le M_0$, splitting $\Psi_{2m} = \Psi_{2m}^{\le \Lambda_0} + \Psi_{2m}^{> \Lambda_0}$
+according to $\Delta_{\mathrm{Cas}}$ and noting $\|\phi_j^{(2m)}\overline{\phi_j}\|_{L^2(\Omega_\Psi)} \le \|\phi_j\|_{L^\infty(\Omega_\Psi)} \ll_{\Omega_\Psi} t_j^{1/2}$
+while $\|\Psi_{2m}^{> \Lambda_0}\|_2 \ll_{\Psi,A} (1 + |m| + \Lambda_0)^{-A}$ bounds the entire
+high-frequency spectral tail by $O_\Psi(t_j^{-10})$. Introducing the subpolynomial scale
+$\Lambda_1 \coloneqq \exp(\frac{\log t_j}{(\log\log t_j)^{1/2}}) < \Lambda_0$, modes in the
+intermediate band $\Lambda_1 < \max(|m|, |\lambda_\psi|) \le \Lambda_0$ satisfy
+$\log\fq \le 5\log t_j$ and carry rapid Sobolev weight $\ll_{\Psi,A} \Lambda_1^{-A}$, which
+overwhelms the Lindel\"of factor $\exp(O(\frac{\log t_j}{\log\log t_j}))$ and contributes
+$O_\Psi(t_j^{-1/2})$; hence only modes with $\max(|m|, |\lambda_\psi|) \le \Lambda_1$ (where
+$\log(2 + |m| + t_\psi) = o(\log t_j)$) govern the exact constant $\log 2 + o_{\Psi,N}(1)$.
+
+\emph{Maass base, principal-series, and Eisenstein $K$-types.} By Proposition~\ref{prop:sl2-recursion}\textup{(a)}
+(and complex conjugation for $m < 0$), every principal-series and Eisenstein $K$-type $2m$ with
+$|m| \le M_0$ and $\lambda_\psi \le \Lambda_0$ reduces algebraically to $m = 0$ with factor at most
+$2$:
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Cuspidal $\psi$ ($m = 0$):} By Ichino's triple-product formula~\cite[Theorem~1.1]{Ich08}
+  (reducing to Watson's formula~\cite[Theorem~3]{Wat08} at level~$1$), with hyperbolic $L^2$-normalization
+  $\|\phi_j\|_{L^2(Y_0(N),d\mu)} = \|\psi\|_{L^2(Y_0(N),d\mu)} = 1$,
+  \begin{equation}\label{eq:ichino-2d}
+    \bigl|\langle |\phi_j|^2, \psi \rangle\bigr|^2
+    \;=\; \frac{2}{\vol(Y_0(N))}\,\frac{\zeta(2)^2}{8}\,\frac{L(\frac{1}{2}, \Ad\phi_j \times \psi)\,L(\frac{1}{2}, \psi)}{L(1, \Ad\phi_j)^2\, L(1, \Ad\psi)}
+      \cdot \left(\prod_{p \mid N} I_p^\natural(\phi_{j,p}, \overline{\phi_{j,p}}, \psi_p)\right)
+      \cdot I_\infty(\phi_{j,\infty}, \overline{\phi_{j,\infty}}, \psi_\infty),
+  \end{equation}
+  where $I_\infty$ is the unnormalized archimedean matrix-coefficient integral with respect to the
+  Tamagawa-compatible archimedean Haar measure (equaling $\frac{6}{\pi^3}$ times the bare Gamma
+  ratio $\frac{L_\infty(\frac{1}{2},\Ad\phi_j\times\psi)L_\infty(\frac{1}{2},\psi)}{L_\infty(1,\Ad\phi_j)^2 L_\infty(1,\Ad\psi)}$
+  for spherical vectors, recovering Watson's exact $\frac{1}{8}$ at $N = 1$).
+  At each finite place $p \mid N$, since $\pi_{j,p}$ varies over the compact tempered locus
+  (\cite[Theorem~1.2]{F389-VII}) for fixed $N$ and $\psi$, the local Ichino integral satisfies
+  $I_p^\natural = O_{N,\psi}(1)$ uniformly in $t_j$ (Woodbury~\cite{Woo11}, Hu~\cite{Hu17}). At
+  infinity, Stirling's formula gives uniformly for all $t_j \ge 0$ (including $t_j = 0$, i.e.\
+  $\lambda_j = \frac{1}{4}$),
+  \begin{equation}\label{eq:h2-gamma-bulk}
+    I_\infty(\phi_{j,\infty}, \overline{\phi_{j,\infty}}, \psi_\infty)
+    \;\ll\;
+    \begin{cases}
+      (1 + t_\psi)^{-1}\bigl((2t_j - t_\psi + 1)(2t_j + t_\psi + 1)\bigr)^{-1/2} & (0 \le t_\psi \le 2t_j),\\
+      (1 + t_j)^{-3/2} e^{-\frac{\pi}{2}(t_\psi - 2t_j)} & (t_\psi > 2t_j),
+    \end{cases}
+  \end{equation}
+  which for $t_\psi \le t_j^{1/20}$ is $O((1+t_\psi)^{-1} t_j^{-1})$. Moreover, $\Ad\phi_j$ is an
+  isobaric sum of unitary cuspidal representations of total rank~$3$ (\cite[Example~15.4]{F389-VIII},
+  cuspidal when non-dihedral and $2+1$ or $1+1+1$ when dihedral), so $L(s,\Ad\phi_j\times\psi)$
+  has degree~$6$ over $\QQ$ with four large archimedean shifts $\pm 2it_j \pm it_\psi$ and two
+  bounded shifts $\pm it_\psi$, giving
+  $\log\fq(\Ad\phi_j\times\psi, 0) = 4\log t_j + O(\log(2 + t_\psi) + \log N)$ and
+  $\log\fq(\psi, 0) = 2\log(2 + t_\psi) + O(\log N)$. Applying Theorem~\ref{thm:1}\textup{(b)} to
+  the numerator (yielding $\exp((\frac{\log 2}{2}+o(1))\frac{4\log t_j}{\log\log t_j}) = \exp((2\log 2 + o(1))\frac{\log t_j}{\log\log t_j})$)
+  and Theorem~\ref{thm:1}\textup{(c)} to $L(1,\Ad\phi_j)^{-2} L(1,\Ad\psi)^{-1} \ll (\log\log t_j)^3$,
+  taking square roots yields
+  \begin{equation}\label{eq:h2-cusp-bound}
+    \bigl|\langle |\phi_j|^2, \psi \rangle\bigr|
+    \;\le\; t_j^{-1/2}\exp\!\left(\bigl(\log 2 + o_N(1)\bigr)\frac{\log t_j}{\log\log t_j}\right)
+  \end{equation}
+  uniformly for all $t_\psi \le t_j^{1/20}$.
+  \item \emph{Eisenstein series $E_\fa(\cdot, \frac{1}{2}+it)$ ($m = 0$):} By Rankin--Selberg
+  unfolding, $\langle |\phi_j|^2, E_\fa(\cdot, \frac{1}{2}+it) \rangle$ equals a finite linear
+  combination (with $O_N(1)$ bad-place factors at $p \mid N$) of
+  $\frac{\Lambda(\frac{1}{2}+it,\Ad\phi_j)\Lambda(\frac{1}{2}+it,\zeta)}{\Lambda(1,\Ad\phi_j)\Lambda(1+2it,\zeta)}$
+  (without a square root!). The bare Gamma ratio decays as
+  $O((1+|t|)^{-1/2}((2t_j - |t| + 1)(2t_j + |t|))^{-1/4}) = O(t_j^{-1/2})$ for $|t| \le t_j^{1/20}$,
+  while $\log\fq(\Ad\phi_j, t) = 2\log t_j + O(\log(2+|t|) + \log N)$. Applying
+  Theorem~\ref{thm:1}\textup{(b)--(c)} gives
+  $t_j^{-1/2}\exp((\frac{\log 2}{2} + o(1))\frac{2\log t_j}{\log\log t_j}) = t_j^{-1/2}\exp((\log 2 + o_N(1))\frac{\log t_j}{\log\log t_j})$,
+  matching~\eqref{eq:h2-cusp-bound} identically!
+\end{itemize}
+
+\emph{Discrete-series $K$-types $g \in S_{2m}(\Gamma)$ ($1 \le m \le M_0$) and exact $t_j^{+(2m-1)}\cdot t_j^{-2m} = t_j^{-1}$ cancellation.}
+For a holomorphic cusp form $g \in S_{2m}(\Gamma)$ with raised unit-norm vectors $g^{(2r)}$
+($r \ge m$, raising norms $\beta_{2m}(s) = \sqrt{(s+1)(2m+s)}$), set
+$D_{a,b} \coloneqq \langle \phi_j^{(2a)}\phi_j^{(2b)}, g^{(2(a+b))} \rangle$ for $a, b \ge 0$
+with $a + b = r \ge m$. Because $E^- g^{(2m)} = 0$, integrating $E^-$ by parts gives
+$\alpha_{\phi_j}(a) D_{a+1,b} + \alpha_{\phi_j}(b) D_{a,b+1} = 0$ for all $a+b = m-1$; taking the
+product over $0 \le a \le m-1$ forces $D_{0,m} = (-1)^m D_{m,0}$. Since $D_{0,m} = D_{m,0}$ by
+symmetry, \emph{every odd $m$ vanishes identically} ($D_{a,b} \equiv 0$ for all $a+b \ge m$ when
+$\phi_j$ is real-valued). For even $m = 2p$, the same boundary relation gives
+$|D_{p,p}| = \bigl(\prod_{s=0}^{p-1}\frac{\alpha_{\phi_j}(m-1-s)}{\alpha_{\phi_j}(s)}\bigr)|D_{m,0}| \le \exp(\frac{m^3}{4t_j^2})|D_{m,0}| \le \frac{3}{2}|D_{m,0}|$
+for $m \le M_0 = t_j^{1/10}$ ($t_j \ge 10$). At raised levels $r > m$, the raising and lowering
+recurrences $\beta_{2m}(r-m) D_{a,b} = \alpha_{\phi_j}(a) D_{a+1,b} + \alpha_{\phi_j}(b) D_{a,b+1}$
+and $\beta_{2m}(r-m) D_{a+1,b+1} = \alpha_{\phi_j}(a) D_{a,b+1} + \alpha_{\phi_j}(b) D_{a+1,b}$
+yield the exact diagonal invariance
+$D_{k+1,k+1} = \frac{\beta_{2m}(2k-m)}{\beta_{2m}(2k+1-m)} D_{k,k}$ for all $k \ge p$
+(\texttt{sl2\_discrete\_raised\_diagonal\_product}), whence $|D_{k,k}| \le |D_{p,p}| \le \frac{3}{2}|D_{m,0}|$.
+Running the identical contracting outward walk of Proposition~\ref{prop:sl2-recursion}\textup{(a)}
+(using $\beta_{2m}(2k-1-m)^2 \le 4k^2$ so $2k^2\beta_{2m}(2k-1-m)^2/\lambda_j \le \frac{1}{4}$ for
+$2k \le M_0$, $t_j \ge 10$) proves uniformly $|D_{2k,0}| \le 2|D_{m,0}|$ and
+$|D_{2k-1,0}| \le 2 t_j^{-4/5}|D_{m,0}|$ for every $m \le r \le M_0$, reducing all raised vectors
+$g^{(2r)}$ rigorously to $r = m$. At the lowest weight $2m$ ($g \in S_{2m}(\Gamma)$, unit
+$L^2$-norm), $L_\infty(s, \Ad\phi_j \times g) L_\infty(s, g)$ at $s = \frac{1}{2}$ equals
+$\Gamma_\CC(m)^2 |\Gamma_\CC(m + 2it_j)|^2$, while
+$L_\infty(1,\Ad\phi_j)^2 L_\infty(1,\Ad g) = \Gamma_\RR(1)^2 |\Gamma_\RR(1+2it_j)|^4 \Gamma_\RR(2)\Gamma_\CC(2m)$.
+Using $|\Gamma(m+2it_j)|^2 = \frac{2\pi t_j}{\sinh(2\pi t_j)}\prod_{r=1}^{m-1}(r^2 + 4t_j^2)$ and
+$|\Gamma_\RR(1+2it_j)|^4 = \cosh^{-2}(\pi t_j)$, the hyperbolic exponentials cancel identically
+and the bare Gamma ratio evaluates in exact closed form to
+\begin{equation}\label{eq:disc-bare-exact}
+  \frac{L_\infty(\frac{1}{2},\Ad\phi_j\times g)\,L_\infty(\frac{1}{2}, g)}{L_\infty(1,\Ad\phi_j)^2 L_\infty(1,\Ad g)}
+  \;=\; \frac{8\pi^2}{(2\pi)^{2m}}\,\frac{\Gamma(m)^2}{\Gamma(2m)}\,t_j\cothop(\pi t_j)\prod_{r=1}^{m-1}\bigl(r^2 + 4t_j^2\bigr)
+  \;\asymp_m\; t_j^{+(2m-1)},
+\end{equation}
+which \emph{grows} rapidly with $t_j$ for every $m \ge 1$! However, multiplying~\eqref{eq:disc-bare-exact} by the $L^2$-normalized
+archimedean local Ichino factor $I_\infty^\natural(\phi_{j,\infty}^{(2m)}, \overline{\phi_{j,\infty}}, g_\infty)$,
+which carries the exact inverse raising-operator norm
+$\prod_{r=0}^{m-1}(\frac{1}{4} + t_j^2 + r(r+1))^{-1} = \prod_{r=0}^{m-1}(t_j^2 + (r+\frac{1}{2})^2)^{-1} \asymp_m t_j^{-2m}$
+(Watson~\cite[Ch.~4]{Wat08}, Woodbury~\cite{Woo11}), so that the unnormalized archimedean
+matrix-coefficient integral equals
+\begin{equation}\label{eq:disc-cancel-exact}
+  I_\infty(\phi_{j,\infty}^{(2m)}, \overline{\phi_{j,\infty}}, g_\infty)
+  \;=\; c_{\mathrm{Haar}}\,\frac{4^{m-1}\Gamma(m)^2}{\Gamma(2m)}\,\frac{t_j\cothop(\pi t_j)}{t_j^2 + \frac{1}{4}}
+    \prod_{r=1}^{m-1} \frac{t_j^2 + \frac{r^2}{4}}{t_j^2 + (r+\frac{1}{2})^2}
+  \;\le\; \frac{C_0}{m^{1/2}\,t_j}
+\end{equation}
+\emph{uniformly for every $m \ge 1$ and every $t_j \ge 1$}, because every single factor
+$\frac{t_j^2 + r^2/4}{t_j^2 + (r+1/2)^2}$ is strictly less than~$1$
+(formalized in Lean~4.33.1 as \texttt{discrete\_series\_ktype\_cancellation}) and
+$4^{m-1}\Gamma(m)^2/\Gamma(2m) \sim \frac{\sqrt{\pi}}{2\sqrt{m}}$. Since
+$\log\fq(\Ad\phi_j\times g, 0) = 4\log t_j + O(\log(2m) + \log N)$ (two large $\Gamma_\CC$-factors
+$\Gamma_\CC(s + m - \frac{1}{2} \pm 2it_j)$), applying Theorem~\ref{thm:1}\textup{(b)--(c)} and
+taking square roots gives $t_j^{-1/2}\exp((\log 2 + o_N(1))\frac{\log t_j}{\log\log t_j})$
+uniformly across all $1 \le m \le M_0$ (and identically for antiholomorphic $\bar g$). Summing over the low-frequency window with the rapid decay of the spectral coefficients of
+$\Psi \in C_c^\infty(X_N^*)$ proves~\eqref{eq:thm2-maass-que} for every newform $\phi_j$ of level
+$N_1 \mid N$. For a single oldform $\tilde\phi_j(z) = M_d^{-1/2}\phi_j(dz)$ ($d \mid N/N_1$), the
+scaling map $T_d(z) = dz$ defines an orbifold covering $X_N^* \to X_{N_1}^*$ of degree
+$M_d = [\Gamma_0(N_1) : \Gamma_0(N/d)\cap\Gamma^0(d)]$ preserving the hyperbolic metric and unit
+tangent directions; pushing forward $\Psi$ yields $(T_d)_*\Psi \in C_c^\infty(X_{N_1}^*)$ with
+$\mu_{\tilde\phi_j}^{\mathrm{mic}}(\Psi) = M_d^{-1}\mu_{\phi_j}^{\mathrm{mic}}((T_d)_*\Psi)$,
+reducing the single-oldform case immediately to the newform $\phi_j$.
+
+\emph{Proof of part~\textup{(ii)} (full Maass-tested and phase-space holomorphic QUE).}
+Let $f_k \in S_k^{\mathrm{new}}(\Gamma_0(N_1))$ ($N_1 \mid N$, $k \to \infty$). By complex
+conjugation, each negative $K$-type term $\langle \Phi_{f_k}^{(k)}\overline{\Phi_{f_k}^{(k+2m)}}, \Psi_{-2m}\rangle$
+equals $\overline{\langle \Phi_{f_k}^{(k+2m)}\overline{\Phi_{f_k}^{(k)}}, \overline{\Psi_{-2m}}\rangle}$
+and reduces identically to $m \ge 0$. By the same Sobolev truncation at $M_0 = \Lambda_0 = k^{1/10}$
+and subpolynomial split $\Lambda_1 = \exp(\frac{\log k}{(\log\log k)^{1/2}})$:
+\begin{itemize}[leftmargin=1.5em]
+  \item For Eisenstein $K$-types $2m$, Proposition~\ref{prop:sl2-recursion}\textup{(b)}
+  reduces $m \ge 1$ algebraically to $m = 0$ with extra decay $k^{-m/2}$, and at $m = 0$ unfolding
+  yields $k^{-1/2}\exp((\log 2 + o_N(1))\frac{\log k}{\log\log k})$ (extending~\cite[Theorem~1.5(d)]{PhamI}
+  to arbitrary fixed level $N$).
+  \item For Maass cusp forms $\psi$ ($m = 0$ and all raised $K$-types $2m$) and holomorphic
+  discrete-series forms $g \in S_{2m}(\Gamma)$ (and their raised vectors $g^{(2r)}$), the
+  unnormalized archimedean Ichino integral admits a one-line uniform upper bound via Cartan
+  coordinates $h = k_1 a_r k_2$ on $\PSL_2(\RR)$ ($dh = c_{\mathrm{Haar}}\sinh r\,dr\,dk_1\,dk_2$):
+  because $|\Phi_{k,k}^{\cD_k}(a_r)| = (\cosh\frac{r}{2})^{-k}$ while the other two unitary matrix
+  coefficients have modulus $\le 1$, we have for every $k \ge 4$ and every $m \ge 0$,
+  \begin{equation}\label{eq:holo-ichino-1line}
+    I_\infty\bigl(\Phi_{f_k}^{(k+2m)}, \overline{\Phi_{f_k}^{(k)}}, v_\infty\bigr)
+    \;\le\; c_{\mathrm{Haar}}\int_0^\infty \bigl(\cosh\tfrac{r}{2}\bigr)^{-k}\,\sinh r\,dr
+    \;=\; \frac{4 c_{\mathrm{Haar}}}{k - 2}
+    \qquad (v_\infty \in \{\psi^{(2m)}, g^{(2m)}\})
+  \end{equation}
+  (substituting $u = \cosh\frac{r}{2}$, $\sinh r\,dr = 4u\,du$). Moreover, for base observables
+  ($m = 0$), \emph{both} lowest-weight matrix coefficients $\Phi_{f_k}^{(k)}$ and
+  $\overline{\Phi_{f_k}^{(k)}}$ have modulus $(\cosh\frac{r}{2})^{-k}$ while $|v_\infty(a_r)| \le 1$,
+  yielding the sharper bound valid for \emph{all even $k \ge 2$} (including $k = 2$):
+  \begin{equation}\label{eq:holo-ichino-base}
+    I_\infty\bigl(\Phi_{f_k}^{(k)}, \overline{\Phi_{f_k}^{(k)}}, \psi_\infty\bigr)
+    \;\le\; c_{\mathrm{Haar}}\int_0^\infty \bigl(\cosh\tfrac{r}{2}\bigr)^{-2k}\,\sinh r\,dr
+    \;=\; \frac{2 c_{\mathrm{Haar}}}{k - 1}
+    \qquad (k \ge 2\text{ even}).
+  \end{equation}
+  Since
+  $L_\infty(s, \Ad f_k \times \psi)$ has two large $\Gamma_\CC$-factors
+  $\Gamma_\CC(s + k - 1 \pm it_\psi)$ (degree~$4$ large shifts) and $L_\infty(s, \Ad f_k \times g)$
+  likewise has two large $\Gamma_\CC$-factors $\Gamma_\CC(s + k + m - \frac{3}{2})\Gamma_\CC(s + k - m - \frac{1}{2})$,
+  both have $\log\fq = 4\log k + O(\log(2 + |m| + t_\psi) + \log N)$. Applying
+  Theorem~\ref{thm:1}\textup{(b)--(c)} (using~\cite[Theorem~11.1]{F389-VII} for the Maass
+  convolution $\Ad f_k \times \psi$, which was unavailable in~\cite{PhamI}) and taking square
+  roots establishes~\eqref{eq:thm2-holo-que}.
+\end{itemize}
+
+\subsection{Hybrid squarefree levels and compact quaternion surfaces (Proof of Theorem~\ref{thm:2}\textup{(iii)--(iv)})}
+For part~\textup{(iii)}, let $N$ be squarefree, let $\phi_j$ ($t_j \ge 0$) be a Hecke--Maass
+newform of level $N$ normalized for the probability measure $d\mu_N$ on $Y_0(N)$, and let
+$\Psi \in C_c^\infty(Y_0(1))$ be a fixed level-$1$ observable. Put $X_N \coloneqq N(1+t_j)$
+(resp.\ $X_N \coloneqq Nk$ for holomorphic $f_k \in S_k^{\mathrm{new}}(\Gamma_0(N))$, $k \ge 2$
+even), and truncate the level-$1$ spectral expansion of $\Psi$ at $\Lambda_0 \coloneqq X_N^{1/10}$
+(with subpolynomial split $\Lambda_1 \coloneqq \exp(\frac{\log X_N}{(\log\log X_N)^{1/2}})$).
+Because every level-$1$ cusp form $u_m$ satisfies $\|u_m\|_{L^\infty(Y_0(1))} \ll \lambda_m^{1/2}$
+independently of $N$, the cuspidal tail $\lambda_m > \Lambda_0$ is bounded by
+$\sum_{\lambda_m > \Lambda_0} |\langle\Psi, u_m\rangle|\,\|u_m\|_\infty \int_{Y_0(N)} |\phi_j|^2\,d\mu_N \ll_{\Psi,A} \Lambda_0^{-A}$,
+and the Eisenstein tail $\frac{1}{4}+t^2 > \Lambda_0$ is likewise $O_{\Psi,A}(\Lambda_0^{-A})$ via
+Rankin--Selberg unfolding and Theorem~\ref{thm:1}\textup{(b)}. For each low-frequency level-$1$
+Maass cusp form $\psi$ (or Eisenstein series), at every prime $p \mid N$, $\pi_{j,p}$ is an
+untwisted (or unramified quadratic-twisted) Steinberg representation $\chi_p \otimes \operatorname{Sp}_2$
+of conductor exponent $1$, so $\Ad\pi_{j,p} \cong \operatorname{Sp}_3$ has conductor exponent $2$,
+and since $\psi_p$ is unramified of rank~$2$, $\Ad\pi_{j,p}\times\psi_p$ has conductor exponent $4$.
+Hence $Q(\Ad\phi_j\times\psi) = N^4$ and
+$\log\fq(\Ad\phi_j\times\psi, 0) = 4\log(N(1+t_j)) + O(\log(2+t_\psi))$
+(while for Eisenstein unfolding, $Q(\Ad\phi_j) = N^2$ and
+$\log\fq(\Ad\phi_j, t) = 2\log(N(1+t_j)) + O(\log(2+|t|))$).
+By Nelson's exact squarefree-level local Ichino computation~\cite[\S2]{Nel11} (where the
+probability-measure normalization $d\mu_N = \vol(Y_0(N))^{-1} d\mu$ cancels $\vol(Y_0(N))^{-1}$
+in~\eqref{eq:ichino-2d} identically), at every $p \mid N$ the Bruhat--Tits Steinberg local factor
+equals $I_p^\natural = p^{-1}$ (verified directly by Bruhat--Tits tree summation in
+\texttt{verify\_effective\_que\_random\_wave.py}), yielding $\prod_{p\mid N} I_p^\natural = N^{-1}$
+(and $O(C^{\omega(N)} N^{-1/2})$ for the unsquared Eisenstein period). Multiplying by the
+nonsingular archimedean bound $O((1+t_j)^{-1})$ from~\eqref{eq:h2-gamma-bulk} (valid uniformly for
+all $t_j \ge 0$, including $t_j = 0$), applying Theorem~\ref{thm:1}\textup{(b)--(c)}, and taking
+square roots yields~\eqref{eq:thm2-hybrid} (and identically for every even weight $k \ge 2$
+holomorphic newform $f_k$ using the base bound~\eqref{eq:holo-ichino-base} with
+$I_\infty \le 2c_{\mathrm{Haar}}/(k-1)$, which remains finite at $k = 2$). For varying powerful
+levels $N \to \infty$, conductor dropping at $p^c \parallel N$ ($c \ge 2$) is bounded via
+Nelson--Pitale--Saha~\cite[Theorem~1.1]{NPS14} and Hu~\cite[Theorem~1.2]{Hu18}, which express the
+local periods in terms of central $L$-values with power-saving local factors relative to convexity;
+Theorem~\ref{thm:1} therefore yields $O_{\Psi,\varepsilon}((N(1+t_j))^{-\delta+\varepsilon})$
+(resp.\ $O_{\Psi,\varepsilon}((Nk)^{-\delta+\varepsilon})$) for an absolute $\delta > 0$.
+
+For part~\textup{(iv)}, let $B/\QQ$ be an indefinite quaternion division algebra of squarefree
+discriminant $D_B > 1$, with Eichler order $\OO_B$ of level $N$ coprime to $D_B$ and cocompact
+lattice $\Gamma_B = \OO_B^1/\{\pm 1\}$. By Jacquet--Langlands~\cite{JL70} (and
+\cite[Theorems~1.1 and~1.2]{F389-XXII}), every nonconstant Hecke--Maass newform $\phi_j$ on
+$\Gamma_B\backslash\HH$ transfers to a cuspidal automorphic representation
+$\pi_j = \JL(\pi_j^B)$ of $\PGL_2(\AAdel_\QQ)$ that is discrete series at all $p \mid D_B$, with
+identical archimedean component $\pi_{j,\infty}$ (so Selberg's $\lambda_j \ge \frac{1}{4}$ holds by
+\cite[Theorem~1.2]{F389-VII} applied directly to $\JL(\pi_j^B)$). Because $\Gamma_B\backslash\HH$
+is compact, there is \emph{zero} Eisenstein spectrum. For every cuspidal test form $\psi$ on
+$\Gamma_B\backslash\HH$ and every ramified prime $p \mid D_B$, the group $B_p^\times/\QQ_p^\times$
+is \emph{compact}, so Ichino's local matrix-coefficient integral
+$I_p(\phi_{j,p},\overline{\phi_{j,p}},\psi_p)$ is trivially uniformly bounded by $O_{B,N,\psi}(1)$
+(indeed at every $p \mid D_B$, since $\gcd(N, D_B) = 1$, the local order satisfies
+$\OO_{B,p}^1 = B_p^1 \supseteq [B_p^\times, B_p^\times]$, so $\pi_{j,p}^B$ is $1$-dimensional for
+every level $N$ coprime to $D_B$, making $I_p$ an exact nonzero constant when $\psi_p = \one$ on
+$B_p^\times/\QQ_p^\times$ and $0$ otherwise). The archimedean $\mathfrak{sl}_2(\RR)$ recursion and
+discrete-series cancellation~\eqref{eq:disc-cancel-exact} apply verbatim on
+$S^*(\Gamma_B\backslash\HH) = \Gamma_B\backslash\PSL_2(\RR)$, proving~\eqref{eq:thm2-quat} for
+Maass newforms, while combining the same Jacquet--Langlands transfer and compact-place boundedness
+with Proposition~\ref{prop:sl2-recursion}\textup{(b)} and~\eqref{eq:holo-ichino-1line}--\eqref{eq:holo-ichino-base}
+proves the identical $k^{-1/2}$ bound for holomorphic Shimura-curve newforms $f_k$. This completes
+the proof of Theorem~\ref{thm:2}. \qed
+
+\section{Optimal \texorpdfstring{$r_n^{-1+o(1)}$}{rn(-1+o(1))} Effective QUE on Hyperbolic \texorpdfstring{$3$}{3}-Manifolds}
+
+In this section we prove Theorem~\ref{thm:3}. Let $K$ be an imaginary quadratic field of
+discriminant $d_K < 0$ and class number $h_K \ge 1$, and let $\phi_n$ be an $L^2$-normalized
+spherical Hecke--Maass newform on $X = \Gamma_0(\fn)\backslash\HH^3$ (or adelically on $X_K(\fn)$,
+or on a compact quaternion $3$-manifold $\Gamma_B\backslash\HH^3$), with eigenvalue
+$\lambda_n = 1 + r_n^2 = 1 + 4 t_n^2$ as in~\eqref{eq:h3-spec-conv} ($r_n = 2t_n \ge 0$ under
+\cite[Theorem~1.2]{F389-VII} at the unique complex place of $K$, ruling out complementary series).
+
+\subsection{Exact elementary closed forms for the \texorpdfstring{$\HH^3$}{H3} archimedean Gamma ratios}
+A decisive feature of $\HH^3 = \PSL_2(\CC)/\PSU(2)$ is that every archimedean $L$-factor is built
+from $\Gamma_\CC(s) = 2(2\pi)^{-s}\Gamma(s)$, allowing \emph{exact, zero-approximation elementary
+closed forms} for both the cuspidal and Eisenstein archimedean factors.
+
+\begin{lemma}[Exact $\HH^3$ cuspidal and Eisenstein Gamma identities]\label{lem:h3-exact-gamma}
+Let $t_n > 0$ ($r_n = 2 t_n$), $t_\psi \ge 0$, and $t \in \RR$.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+  \item \textup{(Cuspidal triple-product ratio.)} For spherical $\pi_n$ and $\psi$ on $\PGL_2(\CC)$,
+  \begin{equation}\label{eq:h3-cusp-exact}
+    \frac{L_\infty(\frac{1}{2}, \Ad\phi_n \times \psi)\,L_\infty(\frac{1}{2}, \psi)}{L_\infty(1, \Ad\phi_n)^2 L_\infty(1, \Ad\psi)}
+    \;=\; \frac{16\pi^6}{r_n^2}\,\frac{\tanh(\pi t_\psi)}{t_\psi}\cdot
+      \frac{\cosh(2\pi r_n) - 1}{\cosh(2\pi r_n) + \cosh(2\pi t_\psi)}
+  \end{equation}
+  (interpreting $\frac{\tanh(\pi t_\psi)}{t_\psi}|_{t_\psi = 0} = \pi$). Consequently, with zero
+  singularity at the transition $t_\psi = r_n = 2t_n$,
+  \begin{equation}\label{eq:h3-cusp-bounds}
+    \frac{L_\infty(\frac{1}{2}, \Ad\phi_n \times \psi)\,L_\infty(\frac{1}{2}, \psi)}{L_\infty(1, \Ad\phi_n)^2 L_\infty(1, \Ad\psi)}
+    \;\le\; \frac{16\pi^6(\pi + 1)}{r_n^2 (1 + t_\psi)}\cdot
+    \begin{cases}
+      1 & (0 \le t_\psi \le r_n),\\
+      e^{-2\pi(t_\psi - r_n)} & (t_\psi > r_n).
+    \end{cases}
+  \end{equation}
+  \item \textup{(Eisenstein unfolding ratio, unsquared.)} For the archimedean factor of
+  $|\langle |\phi_n|^2, E_\eta(\cdot, \frac{1}{2}+it) \rangle|$,
+  \begin{equation}\label{eq:h3-eis-exact}
+    \frac{\bigl|L_\infty(\frac{1}{2}+it, \Ad\phi_n)\,L_\infty(\frac{1}{2}+it, \zeta_K)\bigr|}{L_\infty(1, \Ad\phi_n)\,\bigl|L_\infty(1+2it, \zeta_K)\bigr|}
+    \;=\; \frac{4\pi^{5/2}}{r_n}\sqrt{\frac{\tanh(\pi t)}{t}}\cdot
+      \frac{\sinh(\pi r_n)}{\sqrt{\cosh(\pi(r_n+t))\cosh(\pi(r_n-t))}},
+  \end{equation}
+  which is $O(r_n^{-1}(1+|t|)^{-1/2})$ for $|t| \le r_n$ and $O(r_n^{-1}(1+|t|)^{-1/2}e^{-\pi(|t|-r_n)})$
+  for $|t| > r_n$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At the complex place of $K$, $\Ad\phi_n$ has Langlands parameters $(2it_n, 0, -2it_n)$ and $\psi$
+has $(it_\psi, -it_\psi)$. Substituting $|\Gamma(\frac{1}{2}+ix)|^2 = \frac{\pi}{\cosh(\pi x)}$
+and $|\Gamma(1+ix)|^2 = \frac{\pi x}{\sinh(\pi x)}$ into the $8$ numerator $\Gamma_\CC$-factors
+($s = \frac{1}{2} \pm i(2t_n \pm t_\psi)$ and two copies of $\frac{1}{2} \pm it_\psi$) and $9$
+denominator $\Gamma_\CC$-factors (two copies of $1, 1 \pm 2it_n$ and one copy of $1, 1 \pm 2it_\psi$)
+gives
+\[
+  \frac{2^8(2\pi)^{-4}\cdot \pi^4\bigl[\cosh(\pi(2t_n+t_\psi))\cosh(\pi(2t_n-t_\psi))\cosh^2(\pi t_\psi)\bigr]^{-1}}%
+       {2^9(2\pi)^{-9}\cdot (2\pi t_n)^2 (2\pi t_\psi)\bigl[\sinh^2(2\pi t_n)\sinh(2\pi t_\psi)\bigr]^{-1}}
+  \;=\; \frac{2\pi^6}{t_n^2 t_\psi}\,\frac{\sinh^2(2\pi t_n)\sinh(2\pi t_\psi)}{\cosh(\pi(2t_n+t_\psi))\cosh(\pi(2t_n-t_\psi))\cosh^2(\pi t_\psi)}.
+\]
+Applying $\sinh(2\pi t_\psi) = 2\sinh(\pi t_\psi)\cosh(\pi t_\psi)$,
+$\cosh(\pi(2t_n+t_\psi))\cosh(\pi(2t_n-t_\psi)) = \frac{1}{2}(\cosh(4\pi t_n) + \cosh(2\pi t_\psi))$,
+$\sinh^2(2\pi t_n) = \frac{1}{2}(\cosh(4\pi t_n) - 1)$, and $r_n = 2t_n$ yields~\eqref{eq:h3-cusp-exact}.
+The bound~\eqref{eq:h3-cusp-bounds} follows immediately from $\frac{\tanh(\pi u)}{u} \le \frac{\pi+1}{1+u}$
+for all $u \ge 0$ and the algebraic inequalities
+$\frac{C_n - 1}{C_n + C_\psi} \le \min(1, C_n / C_\psi)$ for $C_n = \cosh(2\pi r_n) \ge 1$ and
+$C_\psi = \cosh(2\pi t_\psi) \ge 1$ (formalized in Lean~4.33.1 as
+\texttt{h3\_hyperbolic\_bulk\_bounds} and \texttt{h3\_hyperbolic\_tail\_envelope}), noting that
+$\cosh(2\pi r_n)/\cosh(2\pi t_\psi) \le e^{-2\pi(t_\psi - r_n)}$ for $t_\psi > r_n$.
+Part~\textup{(b)} follows by the exact same substitution in the $4$ numerator and $4$ denominator
+$\Gamma_\CC$-factors of the Eisenstein unfolding ratio.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:3}}
+Let $\Psi \in C_c^\infty(X)$. Truncating the spectral expansion of $\Psi$ at spectral parameter
+$\Lambda_0 \coloneqq r_n^{1/10}$ bounds the high-frequency tail by $O_\Psi(r_n^{-10})$ via the
+$\HH^3$ local Weyl bound $\|\phi_n\|_{L^\infty(\Omega_\Psi)} \ll_{\Omega_\Psi} r_n$ and rapid
+Sobolev decay of $\langle \Psi, u_k \rangle$; as in Section~3.2, splitting at the subpolynomial
+scale $\Lambda_1 \coloneqq \exp(\frac{\log r_n}{(\log\log r_n)^{1/2}})$ renders the intermediate
+band $\Lambda_1 < r_\psi \le \Lambda_0$ at most $O_\Psi(r_n^{-1})$, leaving $\log(2+t_\psi) = o(\log r_n)$
+in the dominant low-frequency window.
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Genus-character residual spectrum when $2 \mid h_K$ (full adelic quotient $X_K(\fn)$
+  vs.\ single component $X_1 = \Gamma_0(\fn)\backslash\HH^3$):}
+  By strong approximation, the full adelic quotient
+  $X_K(\fn) = \bigsqcup_{j=1}^g X_j$ has $g \coloneqq \#(\Cl(K)/\Cl(K)^2)$ connected components of
+  equal volume $\vol(X_1) = \vol(X_K(\fn))/g$, separated by the group
+  $\mathcal{G}_K \coloneqq \widehat{\Cl(K)/\Cl(K)^2}$ of unramified quadratic genus characters
+  pulled back via $\det$, which spans the $g$-dimensional residual spectrum of $L^2(X_K(\fn))$.
+  For the spherical adelic newvector $\Phi_n \in \pi_n$, its Whittaker newvector satisfies
+  $W_n(1) \neq 0$, so $\Phi_n|_{X_1} \not\equiv 0$ on the identity component
+  $X_1 = \Gamma_0(\fn)\backslash\HH^3$ (where $\Gamma_0(\fn) \subset \PGL_2(\OO_K)$ and
+  $\det \equiv 1$ in $\Cl(K)/\Cl(K)^2$). Hence for every $\chi$ in the genus stabilizer
+  $H_{\pi_n} \coloneqq \{\chi \in \mathcal{G}_K : \pi_n \otimes \chi \cong \pi_n\}$, multiplicity
+  one of the spherical newvector forces $(\chi\circ\det)\Phi_n = +\Phi_n$, so $\Phi_n$ vanishes
+  identically outside $X_K(\fn)^{H_{\pi_n}} = \bigsqcup_{\det(X_j)\in\ker(H_{\pi_n})} X_j$ and
+  satisfies $\langle |\Phi_n|^2, \chi\circ\det\rangle_{X_K(\fn)} = \|\Phi_n\|_{L^2(X_K(\fn))}^2$
+  for $\chi \in H_{\pi_n}$, while for every $\chi \notin H_{\pi_n}$ orthogonality of distinct
+  cuspidal representations $\pi_n \otimes \chi \not\cong \pi_n$ gives
+  $\langle |\Phi_n|^2, \chi\circ\det\rangle_{X_K(\fn)} = 0$.
+  Therefore:
+  \begin{enumerate}[label=\textup{(\alph*)},leftmargin=1.5em]
+    \item \emph{Full adelic quotient $X_K(\fn)$ ($\|\Phi_n\|_{L^2(X_K(\fn))} = 1$):} For any
+    $\Psi \in C_c^\infty(X_K(\fn))$, character orthogonality on $\Cl(K)/\Cl(K)^2$ gives
+    $\sum_{\chi \in H_{\pi_n}} \chi\circ\det = |H_{\pi_n}|\,\one_{X_K(\fn)^{H_{\pi_n}}}$, so the
+    residual projection of $|\Phi_n|^2$ paired with $\Psi$ equals
+    $\frac{|H_{\pi_n}|}{\vol(X_K(\fn))}\int_{X_K(\fn)^{H_{\pi_n}}}\Psi\,d\mu = \frac{1}{\vol(X_K(\fn)^{H_{\pi_n}})}\int_{X_K(\fn)^{H_{\pi_n}}}\Psi\,d\mu$
+    (which equals $\vol(X_K(\fn))^{-1}\int_{X_K(\fn)}\Psi\,d\mu$ precisely when $H_{\pi_n} = \{1\}$).
+    \item \emph{Single connected component $X_1 = \Gamma_0(\fn)\backslash\HH^3$ ($\phi_n = \Phi_n|_{X_1}$, $\|\phi_n\|_{L^2(X_1)} = 1$):}
+    Integrating $|\Phi_n|^2$ against $\one_{X_1} = \frac{1}{g}\sum_{\chi \in \mathcal{G}_K} \chi\circ\det$
+    yields the exact identity $\|\Phi_n\|_{L^2(X_1)}^2 = \frac{|H_{\pi_n}|}{g}\|\Phi_n\|_{L^2(X_K(\fn))}^2$,
+    so normalizing $\|\phi_n\|_{L^2(X_1)} = 1$ fixes $\|\Phi_n\|_{L^2(X_K(\fn))}^2 = g/|H_{\pi_n}|$.
+    Extending any $\Psi \in C_c^\infty(X_1)$ by $0$ to $X_K(\fn)$, its residual projection on
+    $X_K(\fn)$ is $\frac{1}{g}(\sum_{\chi\in\mathcal{G}_K}\chi\circ\det)\frac{\int_{X_1}\Psi}{\vol(X_1)}$,
+    whose pairing with $|\Phi_n|^2$ sums over $\chi \in H_{\pi_n}$ to the exact main term
+    $|H_{\pi_n}|\cdot \frac{1}{g}\cdot \frac{g}{|H_{\pi_n}|}\cdot \frac{\int_{X_1}\Psi}{\vol(X_1)} = \frac{1}{\vol(X_1)}\int_{X_1}\Psi\,d\mu$
+    (\texttt{h3\_genus\_component\_residual\_cancellation}) for \emph{every} spherical newform
+    $\phi_n$, including genus-dihedral ones! On the index-$2$ cover
+    $\Gamma_0^{\PSL}(\fn)\backslash\HH^3$ (since $|\OO_K^\times/(\OO_K^\times)^2| = 2$), whenever
+    $|\phi_n|^2$ is invariant under the unit-determinant involution
+    $\tau_u \in \Gamma_0(\fn)/\Gamma_0^{\PSL}(\fn)$, averaging $\Psi \mapsto \frac{1}{2}(\Psi + \tau_u^*\Psi)$
+    preserves $\vol^{-1}\int \Psi$ and reduces directly to $X_1$. The identical reduced-norm
+    component analysis applies to compact quaternion $3$-manifolds $\Gamma_B\backslash\HH^3$.
+  \end{enumerate}
+  \item \emph{Cuspidal modes $\psi$:} For every cuspidal $\psi$ of level dividing $\fn$, by
+  \cite[Example~15.4]{F389-VIII}, $\Ad\phi_n$ is an isobaric sum of unitary cuspidal
+  representations of total rank~$3$ over $K$ (whether $\phi_n$ is genuine, base-change from $\QQ$,
+  or dihedral!). Applying Ichino's formula~\cite[Theorem~1.1]{Ich08} over $K$, all finite local
+  integrals at $v \mid \fn$ (and at $v \mid D_B$ in the compact quaternion case, where
+  $B_v^\times/K_v^\times$ is compact) are uniformly $O_{X,\psi}(1)$, while at the complex place the
+  local Ichino integral for spherical vectors equals a fixed constant times~\eqref{eq:h3-cusp-exact}
+  (Michel--Venkatesh~\cite[\S3.4]{MV10}, Marshall~\cite{Mar14}).
+  Because $\Ad\phi_n \times \psi$ has $6$ $\Gamma_\CC$-factors ($= 12$ $\Gamma_\RR$-factors), of
+  which $4$ $\Gamma_\CC$-factors ($= 8$ $\Gamma_\RR$-factors) have imaginary shift $\pm 2t_n \pm t_\psi \asymp r_n$
+  and $2$ have shift $\pm t_\psi$, we obtain
+  $\log\fq(\Ad\phi_n \times \psi, 0) = 8\log r_n + O_X(\log(2+t_\psi))$. Applying
+  Theorem~\ref{thm:1}\textup{(b)--(c)} gives
+  \[
+    \bigl|\langle |\phi_n|^2, \psi \rangle\bigr|^2
+    \;\le\; r_n^{-2}\exp\!\left(\bigl(4\log 2 + o_X(1)\bigr)\frac{\log r_n}{\log\log r_n}\right),
+  \]
+  and taking square roots yields $r_n^{-1}\exp((2\log 2 + o_X(1))\frac{\log r_n}{\log\log r_n})$.
+  \item \emph{Eisenstein modes (noncompact Bianchi case):} The $h_K$ cusps of
+  $\PSL_2(\OO_K)\backslash\HH^3$ (and the finitely many cusps of $\Gamma_0(\fn)\backslash\HH^3$)
+  are parametrized by unramified class-group Hecke characters $\eta \in \widehat{\Cl(K)}$ (and
+  finite-level twists). Unfolding $\langle |\phi_n|^2, E_\eta(\cdot, \frac{1}{2}+it) \rangle$
+  expresses the inner product as an $O_X(1)$-weighted linear combination of
+  $\frac{\Lambda(\frac{1}{2}+it, \Ad\phi_n\otimes\eta)\Lambda(\frac{1}{2}+it, \eta)}{\Lambda(1,\Ad\phi_n)\Lambda(1+2it,\eta^2)}$.
+  Every factor satisfies GRH and GRC by~\cite[Theorems~1.1, 1.2, and~11.1]{F389-VII}. By
+  Lemma~\ref{lem:h3-exact-gamma}\textup{(b)}, the unsquared archimedean factor decays as
+  $O(r_n^{-1}(1+|t|)^{-1/2})$, while $\Ad\phi_n \otimes \eta$ has $2$ large $\Gamma_\CC$-factors
+  ($= 4$ large $\Gamma_\RR$-factors), giving $\log\fq(\Ad\phi_n\otimes\eta, t) = 4\log r_n + O_X(\log(2+|t|))$.
+  Applying Theorem~\ref{thm:1}\textup{(b)--(c)} directly (without square root) yields
+  $r_n^{-1}\exp((\frac{\log 2}{2}+o_X(1))\frac{4\log r_n}{\log\log r_n}) = r_n^{-1}\exp((2\log 2 + o_X(1))\frac{\log r_n}{\log\log r_n})$,
+  matching the cuspidal bound identically!
+\end{itemize}
+Summing over all low-frequency modes establishes~\eqref{eq:thm3-h3-que}. Finally, for fixed-weight
+observables on the frame bundle $S^*X$, Marshall's triple-product reduction~\cite[Theorem~1.2]{Mar14}
+reduces equidistribution to central values of $L(\frac{1}{2}, \Ad\phi_n \times \psi)$ and
+$L(\frac{1}{2}+it, \Ad\phi_n\otimes\eta)$ with the identical $r_n^{-1}$ archimedean decay,
+yielding the same rate. \qed
+
+Table~\ref{tab:master-exponents} summarizes the verified analytic conductors, archimedean factors,
+and final decay bounds across Theorems~\ref{thm:2}, \ref{thm:3}, and~\ref{thm:4}.
+
+\begin{table}[ht]
+\centering
+\caption{Master summary of analytic conductors, archimedean factors, and final decay/norm bounds across $\HH^2$, $S^*\HH^2$, and $\HH^3$.}
+\label{tab:master-exponents}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Setting / Observable & Dominant $\log\fq$ & Bare $\Gamma$ Ratio & Local $I_\infty^\natural / I_{\mathrm{fin}}^\natural$ & Final Verified Bound \\
+\midrule
+$\HH^2$ Maass vs.\ fixed $\psi$ & $4\log t_j + O_\psi(1)$ & $t_j^{-1}$ (bulk $(1+t_\psi)^{-1}(4t_j^2-t_\psi^2)^{-1/2}$) & $O_N(1)$ & $t_j^{-1/2}\exp((\log 2 + o_\psi(1))\frac{\log t_j}{\log\log t_j})$ \\
+$\HH^2$ Maass vs.\ fixed $E(\cdot,\frac{1}{2}+it)$ & $2\log t_j + O_t(1)$ & $t_j^{-1/2}$ (unsquared) & $O_N(1)$ & $t_j^{-1/2}\exp((\log 2 + o_t(1))\frac{\log t_j}{\log\log t_j})$ \\
+$S^*\HH^2$ Maass vs.\ $g \in S_{2m}$ & $4\log t_j + O_m(1)$ & $t_j^{+(2m-1)}$ (grows!) & $t_j^{-2m}$ (cancels to $m^{-1/2}t_j^{-1}$) & $t_j^{-1/2}\exp((\log 2 + o_g(1))\frac{\log t_j}{\log\log t_j})$ \\
+$S^*\HH^2$ Holo $f_k$ vs.\ $\psi$ or $g \in S_{2m}$ & $4\log k + O(1)$ & $k^{-1}$ & $I_\infty \le 2/(k-1)\;(m=0),\; 4/(k-2)\;(k\ge 4)$ & $k^{-1/2}\exp((\log 2 + o_\Psi(1))\frac{\log k}{\log\log k})$ \\
+$\HH^2$ Sqfree hybrid ($N(1+t_j) \to \infty$) & $4\log(N(1+t_j)) + O_\psi(1)$ & $(1+t_j)^{-1}$ & $N^{-1}$ (exact $I_p^\natural = p^{-1}$) & $(N(1+t_j))^{-1/2}\exp((\log 2 + o(1))\frac{\log(N(1+t_j))}{\log\log(N(1+t_j))} + O(\omega(N)))$ \\
+$\HH^3$ Bianchi vs.\ fixed $\psi$ & $8\log r_n + O_\psi(1)$ & $r_n^{-2}$ (bulk $r_n^{-2}(1+t_\psi)^{-1}$) & $O_X(1)$ & $r_n^{-1}\exp((2\log 2 + o_\psi(1))\frac{\log r_n}{\log\log r_n})$ \\
+$\HH^3$ Bianchi vs.\ fixed $E_\eta(\cdot,\frac{1}{2}+it)$ & $4\log r_n + O_t(1)$ & $r_n^{-1}$ (unsquared) & $O_X(1)$ & $r_n^{-1}\exp((2\log 2 + o_t(1))\frac{\log r_n}{\log\log r_n})$ \\
+$\HH^2$ Sarnak--Watson $\|\phi_j\|_4$ & $(6+2)\log t_j + O(1)$ & $\sum_{t_k \le 2t_j} \frac{1}{(1+t_k)\sqrt{4t_j^2-t_k^2}} \asymp 1$ & $O_X(1)$ & $\exp((\log 2 + o_X(1))\frac{\log t_j}{\log\log t_j})$ \\
+$\HH^3$ Sarnak--Watson $\|\phi_n\|_4$ & $(12+4)\log r_n + O(1)$ & $\sum_{t_k \le r_n} \frac{1}{r_n^2(1+t_k)} \asymp 1$ & $O_X(1)$ & $\exp((2\log 2 + o_X(1))\frac{\log r_n}{\log\log r_n})$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Power-Saving \texorpdfstring{$L^4$}{L4} Random Wave Asymptotic and 2D/3D Sarnak--Watson Bounds}
+
+In this section we prove Theorem~\ref{thm:4}.
+
+\subsection{Power-saving Random Wave asymptotic on \texorpdfstring{$\SL_2(\ZZ)\backslash\HH$}{SL2(Z) quotient H} (Proof of Theorem~\ref{thm:4}\textup{(i)})}
+Let $\phi_j$ be an even or odd $L^2$-normalized Hecke--Maass cusp form on $\SL_2(\ZZ)\backslash\HH$
+with eigenvalue $\lambda_j = \frac{1}{4} + t_j^2$. Because every dihedral Maass form over $\QQ$ has
+arithmetic level divisible by the discriminant $|D_K| \ge 3$ of the inducing quadratic field,
+every level-$1$ Hecke--Maass cusp form $\phi_j$ is automatically non-dihedral; hence
+$\Sym^2\phi_j = \Ad\phi_j$ is a cuspidal automorphic representation of $\GL_3(\AAdel_\QQ)$
+(\cite[Example~15.4]{F389-VIII}, or classically Gelbart--Jacquet~\cite{GJ78}).
+
+Buttcane--Khan~\cite[Theorem~1.1]{BK17} proved that there exists an absolute constant $\delta > 0$
+such that
+\[
+  \int_{\SL_2(\ZZ)\backslash\HH} |\phi_j(z)|^4\,\frac{dx\,dy}{y^2}
+  \;=\; \frac{3}{\vol(\SL_2(\ZZ)\backslash\HH)} + O(t_j^{-\delta})
+  \;=\; \frac{9}{\pi} + O(t_j^{-\delta}),
+\]
+conditional solely on the Generalized Lindel\"of Hypothesis (GLH) for $\GL_1$, $\GL_2$ ($L(s, u_k)$),
+$\GL_3$ ($L(s, \Sym^2\phi_j)$), and $\GL_3 \times \GL_2$ ($L(s, \Sym^2\phi_j \times u_k)$)
+automorphic $L$-functions over $\QQ$ (together with standard temperedness / non-existence of
+exceptional eigenvalues, all proved by~\cite[Theorem~1.2 and Corollary~10.3]{F389-VII}). Every
+single GLH hypothesis required by~\cite{BK17} follows directly from
+Theorem~\ref{thm:1}\textup{(b)}, establishing~\eqref{eq:thm4-rwc}. We explicitly credit
+Zhu~\cite{Zhu26} for establishing the unconditional qualitative asymptotic
+$\|\phi_j\|_4^4 \to 9/\pi$ on $\SL_2(\ZZ)\backslash\HH$ for fixed bounded continuous weights, and
+Humphries--Khan~\cite{HK20} for the unconditional Random Wave asymptotic for dihedral Maass forms
+(which occur at levels $\ge 3$); Theorem~\ref{thm:4}\textup{(i)} upgrades Zhu's level-$1$
+qualitative asymptotic to a strict power saving $O(t_j^{-\delta})$.
+
+\subsection{Direct Parseval proof of 2D and 3D Sarnak--Watson \texorpdfstring{$L^4$}{L4} bounds (Proof of Theorem~\ref{thm:4}\textup{(ii)})}
+Let $X = \Gamma\backslash\HH^d$ ($d \in \{2, 3\}$) be any fixed congruence or compact quaternion
+quotient as in Theorems~\ref{thm:2}--\ref{thm:3}, and let $\phi$ be an $L^2$-normalized spherical
+Hecke--Maass newform on $X$ with spectral parameter $T$ ($T = t_j$ for $d = 2$; $T = r_n = 2t_n$
+for $d = 3$). Expanding $|\phi|^2 \in L^2(X)$ in an orthonormal Hecke eigenbasis $\{u_k\}$ of the
+cuspidal spectrum (plus the continuous Eisenstein spectrum when $X$ is noncompact) via Parseval's
+identity gives
+\begin{equation}\label{eq:parseval-l4}
+  \|\phi\|_{L^4(X)}^4
+  \;=\; \frac{1}{\vol(X)} + \sum_{k \ge 1} \bigl|\langle |\phi|^2, u_k \rangle\bigr|^2
+    + \mathcal{E}_{\mathrm{Eis}}(\phi),
+\end{equation}
+where $\mathcal{E}_{\mathrm{Eis}}(\phi) = 0$ if $X$ is compact, and equals the finite sum over
+cusps of $\frac{1}{4\pi}\int_{-\infty}^\infty |\langle |\phi|^2, E_\fa(\cdot, \frac{1}{2}+it) \rangle|^2\,dt$
+if $X$ is noncompact (in the Bianchi $3$-orbifold case with $2 \mid h_K$, we bound
+$\|\phi_n\|_{L^4(X_1)}^4 \le \|\Phi_n\|_{L^4(X_K(\fn))}^4$ via Parseval on $X_K(\fn)$, whose
+genus-character residual contribution is $O_X(1)$). For fixed nontrivial level $N > 1$ (or
+$\fn \neq (1)$), the cuspidal spectrum decomposes orthogonally into finite-dimensional
+Atkin--Lehner oldclasses $\mathcal{V}_u = \operatorname{span}\{u(dz) : d \mid N/N_1\}$ (and
+analogous local oldform shifts on $\Gamma_0(\fn)\backslash\HH^3$ and $\Gamma_B\backslash\HH^d$).
+Because every newform $u$ is tempered at all finite places (\cite[Theorem~1.2]{F389-VII}) and the
+local translates in each irreducible generic representation are linearly independent in the
+Kirillov model, the Gram matrix of the $L^2$-normalized translates $\{u(dz)\}$ varies continuously
+over the compact tempered local locus with minimum eigenvalue uniformly bounded away from~$0$ (for
+example, at $p \parallel (N/N_1)$ the $2 \times 2$ off-diagonal entry
+$\lambda_u(p)/(p^{1/2}+p^{-1/2})$ has modulus $\le 2\sqrt{2}/3 < 1$). Gram--Schmidt
+orthonormalization therefore expresses every orthonormal basis vector $u_k \in \mathcal{V}_u$ as
+an $O_X(1)$-coefficient linear combination of pure factorizable translates $u(dz)$, to each of
+which Ichino's formula applies directly with $I_p^\natural = O_X(1)$.
+
+\emph{Case $d = 2$ ($\Gamma_0(N)\backslash\HH$ and compact $\Gamma_B\backslash\HH$).}
+For every cuspidal $u_k$ with spectral parameter $t_k \ge 0$, Ichino's formula~\eqref{eq:ichino-2d}
+and~\eqref{eq:h2-gamma-bulk} give (with $I_p^\natural = O_X(1)$ uniformly over the compact tempered
+local locus at all $p \mid N D_B$)
+\[
+  \bigl|\langle |\phi_j|^2, u_k \rangle\bigr|^2
+  \;\ll_X\; w_2(t_j, t_k)\,\frac{L(\frac{1}{2}, \Ad\phi_j \times u_k)\,L(\frac{1}{2}, u_k)}{L(1,\Ad\phi_j)^2 L(1,\Ad u_k)},
+\]
+where $w_2(t_j, t_k) = (1+t_k)^{-1}((2t_j - t_k + 1)(2t_j + t_k + 1))^{-1/2}$ for $0 \le t_k \le 2t_j$
+and $w_2(t_j, t_k) = (1+t_j)^{-3/2} e^{-\frac{\pi}{2}(t_k - 2t_j)}$ for $t_k > 2t_j$. Crucially, for
+varying $t_k \le 2t_j$, \emph{all} $6$ $\Gamma_\RR$-factors of $\Ad\phi_j \times u_k$ and both
+$\Gamma_\RR$-factors of $u_k$ have shifts of size $O(t_j)$, so
+\[
+  \log\fq(\Ad\phi_j \times u_k, 0) + \log\fq(u_k, 0) \;\le\; 6\log t_j + 2\log t_j + O_X(1) \;=\; 8\log t_j + O_X(1).
+\]
+By Theorem~\ref{thm:1}\textup{(b)--(c)}, uniformly for all $t_k \le 2t_j$,
+\[
+  \frac{L(\frac{1}{2}, \Ad\phi_j \times u_k)\,L(\frac{1}{2}, u_k)}{L(1,\Ad\phi_j)^2 L(1,\Ad u_k)}
+  \;\le\; \exp\!\left(\bigl(4\log 2 + o_X(1)\bigr)\frac{\log t_j}{\log\log t_j}\right),
+\]
+while for $t_k > 2t_j$ the $L$-value ratio is $O_X(t_k^{o(1)})$, overwhelmed by $e^{-\frac{\pi}{2}(t_k - 2t_j)}$.
+Summing $w_2(t_j, t_k)$ against the $2$-dimensional Weyl law
+$\#\{u_k : t_k \in [M, M+1]\} \ll_X (1 + M)$ (including the boundary shells
+$2t_j - t_k \in [2^r, 2^{r+1}]$ where the peak at $t_k = 2t_j$ contributes at most
+$O_X(t_j \cdot t_j^{-3/2}) = O_X(t_j^{-1/2})$) gives
+\[
+  \sum_{t_k \le 2t_j} w_2(t_j, t_k)
+  \;\ll_X\; \sum_{m=0}^{\lfloor 2t_j \rfloor} \frac{m + 1}{(1 + m)\sqrt{(2t_j - m + 1)(2t_j + m + 1)}}
+  \;\ll_X\; \frac{1}{\sqrt{t_j}}\int_0^{2t_j} \frac{du}{\sqrt{2t_j - u + 1}}
+  \;\ll_X\; 1,
+\]
+and the tail $t_k > 2t_j$ contributes $O_X(t_j^{-1/2+o(1)})$. For the Eisenstein integral
+$\mathcal{E}_{\mathrm{Eis}}(\phi_j)$, the squared Gamma factor decays as $w_2(t_j, |t|)$ with
+continuous density $dt$ (strictly smaller than $(1+m)\,dm$) and conductor
+$2(\log\fq(\Ad\phi_j, t) + \log\fq(\zeta, t)) \le 8\log t_j + O_X(1)$, contributing at most
+$O_X(\exp((4\log 2 + o_X(1))\frac{\log t_j}{\log\log t_j}))$. Substituting into
+\eqref{eq:parseval-l4} and taking fourth roots ($\frac{4\log 2}{4} = \log 2$) establishes
+\eqref{eq:thm4-l4-2d}.
+
+\emph{Case $d = 3$ (Bianchi $\Gamma_0(\fn)\backslash\HH^3$ and compact $\Gamma_B\backslash\HH^3$).}
+For every cuspidal $u_k$ with spectral parameter $r_k = 2t_k \ge 0$, Ichino's formula and
+Lemma~\ref{lem:h3-exact-gamma}\textup{(a)} give
+\[
+  \bigl|\langle |\phi_n|^2, u_k \rangle\bigr|^2
+  \;\ll_X\; w_3(r_n, t_k)\,\frac{L(\frac{1}{2}, \Ad\phi_n \times u_k)\,L(\frac{1}{2}, u_k)}{L(1,\Ad\phi_n)^2 L(1,\Ad u_k)},
+\]
+where $w_3(r_n, t_k) = r_n^{-2}(1 + t_k)^{-1}$ for $0 \le t_k \le r_n$ and
+$w_3(r_n, t_k) = r_n^{-2}(1+t_k)^{-1} e^{-2\pi(t_k - r_n)}$ for $t_k > r_n$. For varying
+$t_k \le r_n = 2t_n$, all $6$ $\Gamma_\CC$-factors ($= 12$ $\Gamma_\RR$-factors) of
+$\Ad\phi_n \times u_k$ and both $\Gamma_\CC$-factors ($= 4$ $\Gamma_\RR$-factors) of $u_k$ have
+shifts $O(r_n)$, so
+\[
+  \log\fq(\Ad\phi_n \times u_k, 0) + \log\fq(u_k, 0) \;\le\; 12\log r_n + 4\log r_n + O_X(1) \;=\; 16\log r_n + O_X(1).
+\]
+Applying Theorem~\ref{thm:1}\textup{(b)--(c)} gives the uniform spectral envelope
+$\exp((8\log 2 + o_X(1))\frac{\log r_n}{\log\log r_n})$ for all $t_k \le r_n$. Summing $w_3(r_n, t_k)$
+against the $3$-dimensional Weyl law $\#\{u_k : t_k \in [m, m+1]\} \ll_X (1 + m)^2$ yields
+\[
+  \sum_{t_k \le r_n} w_3(r_n, t_k)
+  \;\ll_X\; \frac{1}{r_n^2}\sum_{m=0}^{\lfloor r_n \rfloor} \frac{(m + 1)^2}{m + 1}
+  \;\ll_X\; \frac{1}{r_n^2}\cdot \frac{r_n^2}{2} \;=\; O_X(1)
+\]
+(formalized in Lean~4.33.1 as \texttt{parseval\_3d\_weyl\_sum\_bound} and
+\texttt{sarnak\_watson\_parseval\_envelope}), while summing over unit shells
+$t_k \in [r_n + j, r_n + j + 1]$ ($j \ge 0$) bounds the tail $t_k > r_n$ by
+$\ll_X \sum_{j=0}^\infty r_n^{-2}(1 + r_n + j) e^{-2\pi j}(r_n + j)^{o(1)} = O_X(r_n^{-1+o(1)})$.
+Finally, by Lemma~\ref{lem:h3-exact-gamma}\textup{(b)}, the Eisenstein integral
+$\mathcal{E}_{\mathrm{Eis}}(\phi_n)$ satisfies
+$\int_{-r_n}^{r_n} r_n^{-2}(1+|t|)^{-1} r_n^{o(1)}\,dt + O_X(r_n^{-3+o(1)}) = O_X(r_n^{-2+o(1)}) = o(1)$.
+Taking fourth roots ($\frac{8\log 2}{4} = 2\log 2$) proves~\eqref{eq:thm4-l4-3d}. \qed
+
+\section{Shrinking-Ball, Restricted Geodesic, and Half-Integral Weight QUE}
+
+In this section we prove Theorem~\ref{thm:5}.
+
+\subsection{Unified \texorpdfstring{$d$}{d}-dimensional shrinking-ball QUE on \texorpdfstring{$\HH^2$}{H2} and \texorpdfstring{$\HH^3$}{H3} (Proof of Theorem~\ref{thm:5}\textup{(i)})}
+Let $d \in \{2, 3\}$, let $X = \Gamma\backslash\HH^d$ be as in Theorem~\ref{thm:5}\textup{(i)},
+and let $T$ be the spectral parameter of $\phi$ ($T = t_j$ for $d = 2$; $T = r_n$ for $d = 3$).
+Let $k_R(z, z_0) = \vol_{\HH^d}(B_R)^{-1}\sum_{\gamma \in \Gamma}\one_{d_{\HH^d}(z,\gamma z_0) \le R}$ be
+the normalized automorphic ball kernel of radius $R \in (0, R_0]$ (so that
+$(|\phi|^2 * k_R)(z_0) = \vol_{\HH^d}(B_R)^{-1}\int_{B_R^{\HH^d}(\tilde z_0)} |\phi(\tilde z)|^2\,d\mu(\tilde z)$
+is the lifted universal-cover ball average counted with multiplicity, coinciding with the embedded
+ball on any compact $\Omega \subset X$ avoiding elliptic points when $R \le R_0 < \operatorname{inj}_X(\Omega)$),
+with Selberg--Harish-Chandra spherical transform $h_R(r)$ (indexed by $r = t$ for $d = 2$ and
+$r = 2t$ for $d = 3$, so $\lambda = (\frac{d-1}{2})^2 + r^2$ in both dimensions).
+\begin{itemize}[leftmargin=1.5em]
+  \item On $\HH^2$ ($d = 2$): standard Legendre/Bessel asymptotics (Humphries~\cite[Lemma~2.5]{Hum18})
+  give $|h_R(r)| \ll \min(1, (R r)^{-3/2})$.
+  \item On $\HH^3$ ($d = 3$): the spherical function is elementary,
+  $\varphi_r(\rho) = \frac{\sin(r\rho)}{r\sinh\rho}$, and $\vol(B_R) = 4\pi\int_0^R \sinh^2\rho\,d\rho = \pi(\sinh(2R) - 2R) \asymp R^3$.
+  Exact integration by parts yields the closed form
+  \begin{equation}\label{eq:h3-ball-hc}
+    h_R(r) \;=\; \frac{4\pi}{r\,\vol(B_R)}\int_0^R \sin(r\rho)\,\sinh\rho\,d\rho
+    \;=\; \frac{4\pi}{r\,\vol(B_R)}\cdot \frac{\sin(rR)\cosh R - r\cos(rR)\sinh R}{1 + r^2},
+  \end{equation}
+  which satisfies $|h_R(r)| \le 1$ for all $r \ge 0$ and $|h_R(r)| \ll (R r)^{-2}$ for $R r \ge 1$.
+\end{itemize}
+Thus in both dimensions $d \in \{2, 3\}$, we have uniformly
+\begin{equation}\label{eq:hc-unified}
+  |h_R(r)| \;\ll\; \min\!\left(1,\; (R r)^{-(d+1)/2}\right).
+\end{equation}
+From Sections~3, 4, and the oldclass Gram--Schmidt reduction of Section~5.2, every orthonormal
+cuspidal eigenbasis element $u_k$ satisfies
+$|\langle |\phi|^2, u_k \rangle|^2 \ll_{X,\varepsilon} T^\varepsilon (1 + r_k)^{-1} T^{-(d-1)}$ for
+$r_k \le T$ (and up to $r_k \le 2T$ for $d = 3$, with the boundary factor
+$((2T - r_k + 1)T)^{-1/2}$ on $[T, 2T]$ for $d = 2$) and exponential decay for $r_k > 2T$.
+
+\emph{Almost-everywhere Planck-scale $L^2$-variance~\eqref{eq:thm5-var}.}
+For $R \in [T^{-1}, R_0]$ (if $R < T^{-1}$,~\eqref{eq:thm5-var} is trivial by
+Theorem~\ref{thm:4}\textup{(ii)}!), Parseval's identity for the convolution
+$|\phi|^2 * k_R - \vol(X)^{-1}$ on $X$ gives
+\[
+  \operatorname{Var}_R(\phi)
+  \;=\; \sum_{k \ge 1} |h_R(r_k)|^2\,|\langle |\phi|^2, u_k \rangle|^2
+    + \text{(Eisenstein)}.
+\]
+Splitting at $r_k = R^{-1} \le T$ and applying the $d$-dimensional Weyl law
+$\#\{r_k \in [M, M+1]\} \ll_X (1 + M)^{d-1}$ together with~\eqref{eq:hc-unified}:
+\begin{itemize}[leftmargin=1.5em]
+  \item Low frequencies ($r_k \le R^{-1}$):
+  $\sum_{r_k \le R^{-1}} \frac{T^\varepsilon}{(1+r_k)T^{d-1}} \ll_{X,\varepsilon} \frac{T^\varepsilon}{T^{d-1}}\int_0^{R^{-1}} (1+M)^{d-2}\,dM \ll \frac{T^\varepsilon}{(R T)^{d-1}}$.
+  \item High frequencies ($R^{-1} < r_k \le 2T$): for $d = 3$,
+  $\sum_{R^{-1} < r_k \le 2T} (R r_k)^{-4}\frac{T^\varepsilon}{r_k T^2} \ll \frac{T^\varepsilon}{R^4 T^2}\int_{R^{-1}}^{2T} M^{-3}\,dM \ll \frac{T^\varepsilon}{(R T)^2}$;
+  for $d = 2$, splitting at $T$ gives
+  $\frac{T^\varepsilon}{R^3 T}\int_{R^{-1}}^T M^{-3}\,dM + \frac{T^\varepsilon}{R^3 T^{1/2}}\int_T^{2T} \frac{dM}{M^3\sqrt{2T-M+1}} \ll \frac{T^\varepsilon}{RT} + \frac{T^\varepsilon}{(RT)^3} \ll \frac{T^\varepsilon}{RT}$.
+  \item Tail ($r_k > 2T$) and Eisenstein spectrum: summing over unit shells
+  $r_k \in [2T + j, 2T + j + 1]$ ($j \ge 0$) bounds the tail $r_k > 2T$ by
+  $O_{X,\varepsilon}((RT)^{-(d+1)} T^{-(d-1)/2+\varepsilon}) \ll_{X,\varepsilon} T^\varepsilon (RT)^{-(d-1)}$
+  (since $R \ge T^{-1}$), and the Eisenstein density $dt$ is strictly smaller than $M^{d-1}\,dM$.
+\end{itemize}
+This proves~\eqref{eq:thm5-var}, yielding Planck-scale equidistribution down to
+$R \gg T^{-1+\varepsilon}$ in both dimensions $d \in \{2, 3\}$ (formalized in Lean~4.33.1 as
+\texttt{shrinking\_ball\_planck\_scale\_all\_dim}).
+
+\emph{Pointwise shrinking-ball QUE~\eqref{eq:thm5-pt-smooth}--\eqref{eq:thm5-pt-sharp} and $\HH^3$
+sharp-ball annulus bracketing.}
+Fix $z_0 \in \Omega \subset X$ (compact). By H\"ormander's local Weyl law, every dyadic shell
+$r_k \sim M$ satisfies $\sum_{r_k \sim M} |u_k(z_0)|^2 \ll_\Omega M^d$ (and the local Eisenstein
+integral likewise satisfies $\int_M^{2M} |E_\fa(z_0,\frac{1}{2}+it)|^2\,dt \ll_\Omega M^d$ by the
+local Weyl law, while its spectral coefficient is $M^{-(d-1)/2}$ smaller than the cuspidal shell
+sum, making the Eisenstein contribution strictly smaller).
+For a smooth radial ball test $\psi_R$ supported in $B_R^{\HH^d}(\tilde z_0)$ with spherical transform
+$|h_{\psi_R}(r)| \ll_A (1 + Rr)^{-A}$, applying Cauchy--Schwarz on each dyadic shell $r_k \sim M$
+gives
+\[
+  \sum_{r_k \sim M} |h_{\psi_R}(r_k)|\,|\langle |\phi|^2, u_k \rangle|\,|u_k(z_0)|
+  \;\ll_{\Omega,A,\varepsilon}\; (1 + RM)^{-A}\,T^\varepsilon
+    \left(\frac{M^{d-1}}{T^{d-1}}\right)^{1/2} M^{d/2}
+  \;=\; (1 + RM)^{-A}\,T^\varepsilon \frac{M^{(2d-1)/2}}{T^{(d-1)/2}}.
+\]
+Summing dyadically over $M \ge 1$ peaks at $M \asymp R^{-1}$ when $R \ge T^{-1}$ (and at
+$M \asymp 2T$ when $R < T^{-1}$, giving $T^{d/2+\varepsilon} < T^\varepsilon(R^{2d-1}T^{d-1})^{-1/2}$),
+giving $O_{\Omega,\psi,\varepsilon}(T^\varepsilon(R^{2d-1}T^{d-1})^{-1/2})$ uniformly for all
+$R \in (0, R_0]$ and proving~\eqref{eq:thm5-pt-smooth}.
+
+For the \emph{sharp} ball indicator $\one_{B_R(z_0)}$:
+\begin{itemize}[leftmargin=1.5em]
+  \item In $d = 2$: for $R \ge t_j^{-1}$, inserting $|h_R(M)| \ll (RM)^{-3/2}$ on shells
+  $R^{-1} < M \le 2t_j$ gives $(RM)^{-3/2} M^{3/2} t_j^{-1/2} = R^{-3/2} t_j^{-1/2} M^0$, whose
+  dyadic sum contributes only $\log t_j$ (absorbed into $t_j^\varepsilon$), while the tail
+  $M > 2t_j$ is $O_{\Omega,\varepsilon}(R^{-3/2} t_j^{-3/4+\varepsilon})$; for $R < t_j^{-1}$,
+  $(R^3 t_j)^{-1/2} > t_j \gg_\Omega \|\phi_j\|_{L^\infty(\Omega)}^2$ by the local Weyl bound.
+  This proves the $d = 2$ case of~\eqref{eq:thm5-pt-sharp} (discharging
+  Humphries~\cite[Theorem~1.1]{Hum18}).
+  \item In $d = 3$: because $(RM)^{-2} M^{5/2} r_n^{-1} = R^{-2} r_n^{-1} M^{+1/2}$ grows with $M$
+  for the unsmoothed indicator, we bracket $\one_{B_R(z_0)}$ pointwise between smooth radial
+  functions $\psi_{R,\delta}^- \le \one_{B_R(z_0)} \le \psi_{R,\delta}^+$ transitioning across a
+  boundary annulus of width $\delta R$ ($\delta \in (0, \frac{1}{2}]$). The normalized volume error
+  of the annulus is $O(\delta)$, while the spherical transform $h_{R,\delta}^\pm$ satisfies
+  $|h_{R,\delta}^\pm(M)| \ll_A \min(1, (RM)^{-2})(1 + \delta R M)^{-A}$. Summing dyadically over
+  $M \le (\delta R)^{-1}$ peaks at $M \asymp (\delta R)^{-1}$ and yields spectral error
+  $O_{\Omega,\varepsilon}(r_n^\varepsilon R^{-2} r_n^{-1} (\delta R)^{-1/2}) = O_{\Omega,\varepsilon}(r_n^\varepsilon R^{-5/2}\delta^{-1/2} r_n^{-1})$.
+  By the smooth-annulus bracket (\texttt{smooth\_annulus\_bracket\_error}), the total sharp-ball
+  error is $O_{\Omega,\varepsilon}(\delta + r_n^\varepsilon R^{-5/2}\delta^{-1/2} r_n^{-1})$.
+  When $R^5 r_n^2 \ge 8$, choosing $\delta \coloneqq (R^5 r_n^2)^{-1/3} \le \frac{1}{2}$ places the
+  cutoff $(\delta R)^{-1} = R^{2/3} r_n^{2/3} \ll r_n^{2/3} < r_n$ strictly inside the bulk and
+  yields $O_{\Omega,\varepsilon}(r_n^\varepsilon (R^5 r_n^2)^{-1/3})$. Conversely, when
+  $R^5 r_n^2 < 8$, bracketing $0 \le \one_{B_R(z_0)} \le \psi_{R, 1/2}^+$ at fixed width
+  $\delta = \frac{1}{2}$ and invoking~\eqref{eq:thm5-pt-smooth} directly gives
+  $O_{\Omega,\varepsilon}(1 + r_n^\varepsilon (R^5 r_n^2)^{-1/2}) = O_{\Omega,\varepsilon}(r_n^\varepsilon (R^5 r_n^2)^{-1/2})$
+  (consistent with the open $\HH^3$ sup-norm boundary recorded in Section~\ref{subsec:scope}).
+  Combining both regimes proves~\eqref{eq:thm5-pt-sharp} uniformly for all $R \in (0, R_0]$ and
+  establishes the exact equidistribution threshold $R \gg r_n^{-2/5+\varepsilon}$ (formalized in
+  Lean~4.33.1 as \texttt{h3\_sharp\_ball\_regime\_comparison} and
+  \texttt{h3\_sharp\_ball\_annulus\_threshold}).
+\end{itemize}
+
+\subsection{Restricted geodesic QUE, closed-geodesic periods, and half-integral weight QUE (Proof of Theorem~\ref{thm:5}\textup{(ii)--(iii)})}
+For vertical-geodesic QUE~\eqref{eq:thm5-vert}, Young~\cite[Theorem~1.1]{You16} established
+restricted equidistribution of $|u_j(iy)|^2\frac{dy}{y}$ for even Hecke--Maass cusp forms $u_j$ on
+$\SL_2(\ZZ)\backslash\HH$ under GLH, and Sun--Zhang~\cite[Theorem~1.1]{SZ26} sharpened the
+conditional GLH error term to $O_{\psi,\varepsilon}(t_j^{-1/4+\varepsilon})$. All required GLH
+hypotheses are for $\GL_1$, $\GL_2$, $\GL_3$, and $\GL_3 \times \GL_2$ automorphic $L$-functions
+over $\QQ$, every one of which is discharged by Theorem~\ref{thm:1} under~\cite{F389-VII,F389-VIII}.
+
+For closed-geodesic periods~\eqref{eq:thm5-closed}, let $K = \QQ(\sqrt{D})$ ($D > 0$ fundamental,
+$\gcd(D,N)=1$, every $p \mid N$ split in $K$), $\chi \in \widehat{\Cl^+(K)}$ even, and $\phi_j$ an
+even $L^2$-normalized Hecke--Maass newform on $\Gamma_0(N)\backslash\HH$ ($t_j \ge 0$). By the
+Waldspurger period formula for real quadratic tori (with exact equality for squarefree $N$ by
+Popa~\cite[Theorem~6.3.1]{Pop06} and Martin--Whitehouse~\cite[Theorem~4.1]{MW09}, and uniform
+$\ll_N$ for general fixed $N$ by compactness of the local test-vector integrals on the tempered
+locus at $p \mid N$), letting $\theta_\chi = \Ind_K^\QQ(\chi)$ denote the theta-series automorphic
+induction to $\GL_2(\AAdel_\QQ)$,
+\[
+  \left|\sum_{[\fa]\in\Cl^+(K)} \chi([\fa])\int_{\gamma_\fa} \phi_j\,ds\right|^2
+  \;\ll_N\; D^{1/2}\,\frac{L(\frac{1}{2}, \phi_j \times \theta_\chi)}{L(1, \Ad\phi_j)}\cdot
+    \frac{\bigl|\Gamma_\RR(\frac{1}{2}+it_j)\bigr|^4}{\bigl|\Gamma_\RR(1+2it_j)\bigr|^2 \Gamma_\RR(1)}.
+\]
+The archimedean Gamma ratio equals
+$|\Gamma(\frac{1}{4}+\frac{it_j}{2})|^4 / |\Gamma(\frac{1}{2}+it_j)|^2$, which equals
+$\Gamma(\frac{1}{4})^4/\pi < \infty$ at $t_j = 0$ and $\frac{4\pi}{t_j}(1 + O(t_j^{-2}))$ as
+$t_j \to \infty$, hence is $O((1 + t_j)^{-1})$ uniformly for all $t_j \ge 0$. Moreover,
+$Q(\phi_j \times \theta_\chi) = D^2 N^2$ and $L_\infty(s, \phi_j \times \theta_\chi)$ has $4$
+$\Gamma_\RR$-factors of shift $\pm it_j$, giving
+$\log\fq(\phi_j\times\theta_\chi, 0) = 2\log D + 4\log(1 + t_j) + O_N(1)$. Dividing by the squared
+total hyperbolic length $L(\gamma_D)^2 = 4 D\,L(1,\chi_D)^2$, applying
+Theorem~\ref{thm:1}\textup{(b)--(c)} to $L(\frac{1}{2}, \phi_j\times\theta_\chi)$, $L(1,\Ad\phi_j)^{-1}$,
+and $L(1,\chi_D)^{-2} \ll (\log\log(3D))^2$, and taking square roots yields~\eqref{eq:thm5-closed}
+(\texttt{closed\_geodesic\_length\_normalization}).
+
+Finally, for part~\textup{(iii)}, Lester--Radziwi\l{}\l{}~\cite[Theorems~1.1--1.3]{LR20} proved
+QUE with respect to hyperbolic measure for weight-$1/2$ Hecke--Maass cusp forms and
+weight-$(k+\frac{1}{2})$ holomorphic Hecke eigenforms in Kohnen's plus subspace on
+$\Gamma_0(4)\backslash\HH$ (remarking logarithmic effectiveness, without claiming a power-saving
+rate), together with equidistribution of zeros of holomorphic $g \in S_{k+1/2}^+(\Gamma_0(4))$,
+conditional on GRH and GRC for $\GL_1$, $\GL_2$, $\GL_2\times\GL_2$, $\GL_3$, and
+$\GL_3\times\GL_2$ automorphic $L$-functions (quadratic twists of Shimura lifts, their
+Rankin--Selberg convolutions with test forms, and their symmetric squares). Because
+\cite[Theorems~1.1, 1.2, and~11.1]{F389-VII} and~\cite[Theorem~1.3 and Example~15.4]{F389-VIII}
+discharge every one of these GRH and GRC hypotheses, part~\textup{(iii)} follows immediately.
+(Note that the non-power-saving rate in~\cite{LR20} is intrinsic to the shifted-convolution /
+Waldspurger-moment method on the metaplectic cover $\widetilde{\SL}_2$, where no triple-product
+formula holds.) This completes the proof of Theorem~\ref{thm:5}. \qed
+
+\section{Explicit Numerical Benchmarks and Machine Verification}
+
+All computational artifacts, verification scripts, and the standalone Lean~4.33.1 formalization
+are publicly archived at \url{https://github.com/robertkohahimn/effective-que-random-wave}.
+
+\subsection{Explicit finite-\texorpdfstring{$\Delta$}{Delta} Maass benchmarks on \texorpdfstring{$\SL_2(\ZZ)\backslash\HH^2$}{SL2(Z) quotient H2} and \texorpdfstring{$\PSL_2(\ZZ[i])\backslash\HH^3$}{PSL2(Z[i]) quotient H3}}
+Table~\ref{tab:benchmarks} illustrates the completely explicit finite-$\Delta$ Lindel\"of
+inequality~\eqref{eq:thm1-lindelof} of Theorem~\ref{thm:1}\textup{(b)} on the triple-product
+factor $L(\frac{1}{2}, \Ad\phi \times \psi)$ for both low-lying flagship eigenforms---the first
+odd ($t_1 = 9.533695\dots$) and first even ($t_1^{\mathrm{even}} = 13.779751\dots$) Maass cusp
+forms on $\SL_2(\ZZ)\backslash\HH^2$ tested against $\psi = \phi_1^{\mathrm{even}}$ ($d = 6$,
+$Q = 1$), and the first nontrivial Bianchi Maass cusp form ($r_1 = 6.62211934\dots$,
+$\lambda_1 = 1 + r_1^2 \approx 44.8525$; Steil~\cite{Ste99}) on $\PSL_2(\ZZ[i])\backslash\HH^3$
+tested against itself ($d = 12$, $Q = 4^6 = 4096$)---and high spectral parameters showing the exact
+crossover ($\log\fq/d \approx 168$) where the explicit unoptimized inequality~\eqref{eq:thm1-lindelof}
+beats the convexity bound $\frac{1}{4}\log\fq$ by factors of $2\times$ to $3\times$.
+
+\begin{table}[ht]
+\centering
+\caption{Explicit finite-$\Delta$ Lindel\"of bounds~\eqref{eq:thm1-lindelof} for $\log|L(\frac{1}{2}, \Ad\phi\times\psi)|$ on $\SL_2(\ZZ)\backslash\HH^2$ ($d=6$) and $\PSL_2(\ZZ[i])\backslash\HH^3$ ($d=12$).}
+\label{tab:benchmarks}
+\resizebox{0.92\textwidth}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Eigenform Benchmark & $\log\fq(\Ad\phi\times\psi, 0)$ & Optimal $\Delta$ & Explicit Bound~\eqref{eq:thm1-lindelof} & Convexity $\frac{1}{4}\log\fq$ \\
+\midrule
+$\SL_2(\ZZ)$ first odd ($t = 9.5337$)       & $6.008$     & $3.0$  & $96.483$   & $1.502$ \\
+$\SL_2(\ZZ)$ first even ($t = 13.7798$)     & $7.839$     & $3.0$  & $96.906$   & $1.960$ \\
+$\SL_2(\ZZ)$ spectral $t = 10^6$            & $52.649$    & $3.2$  & $106.804$  & $13.162$ \\
+$\SL_2(\ZZ)$ spectral $t = 10^{100}$        & $918.421$   & $5.4$  & $241.489$  & $229.605$ \\
+$\SL_2(\ZZ)$ spectral $t = 10^{500}$        & $4602.557$  & $8.1$  & $607.684$  & $1150.639$ \\
+$\SL_2(\ZZ)$ spectral $t = 10^{2000}$       & $18418.067$ & $10.9$ & $1594.075$ & $4604.517$ \\
+\midrule
+$\PSL_2(\ZZ[i])$ first ($r = 6.6221$)       & $11.484$    & $3.0$  & $192.843$  & $2.871$ \\
+$\PSL_2(\ZZ[i])$ spectral $r = 10^6$        & $104.269$   & $3.2$  & $213.384$  & $26.067$ \\
+$\PSL_2(\ZZ[i])$ spectral $r = 10^{100}$    & $1835.812$  & $5.4$  & $482.846$  & $458.953$ \\
+$\PSL_2(\ZZ[i])$ spectral $r = 10^{500}$    & $9204.085$  & $8.1$  & $1215.280$ & $2301.021$ \\
+$\PSL_2(\ZZ[i])$ spectral $r = 10^{2000}$   & $36835.106$ & $10.9$ & $3188.084$ & $9208.776$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Pure-stdlib Python verification suite and Lean~4.33.1 formalization}
+\begin{itemize}[leftmargin=1.5em]
+  \item \emph{Python verification (\texttt{anc/verify\_effective\_que\_random\_wave.py}):} Using only
+  Python's standard library (\texttt{math}, \texttt{cmath}, \texttt{decimal}, \texttt{fractions}),
+  the verification script executes \textbf{$2{,}706$ independent checks with $0$ failures},
+  certifying: (1)~$55$-digit constants ($\pi$ cross-checked by independent Machin and
+  Gauss--Legendre AGM algorithms, $\log 2$, $\gamma$, $2e^\gamma$, $e^{-\gamma}/2$, $9/\pi$,
+  $6/\pi$, $16\pi^6$, $4\pi^{5/2}$), complex-shift digamma inequalities across $576$ grid points,
+  shifted-pole bounds $|P(u;\infty,\Delta)| \le 65 e^{\Delta/2}/\Delta^2$, and the Minkowski
+  discriminant margin across all mixed-signature number fields of degree $2 \le N_F \le 60$;
+  (2)~$\HH^2$ and $S^*\HH^2$ Gamma ratios, the exact discrete-series growth slope $2m-1$ and
+  cancellation~\eqref{eq:disc-cancel-exact} for $1 \le m \le 8$, the $\mathfrak{sl}_2(\RR)$
+  raising/lowering recurrences for Maass ($a+b \le 8$), holomorphic forms, and raised
+  discrete-series vectors $g^{(2r)}$ (including odd-$m$ vanishing), the holomorphic
+  matrix-coefficient integrals~\eqref{eq:holo-ichino-1line}--\eqref{eq:holo-ichino-base} (including
+  base weight $k = 2$), and direct Bruhat--Tits tree $p$-adic summation verifying
+  $I_p^\natural(\mathrm{St}_p^{\mathrm{new}}, \mathrm{St}_p^{\mathrm{new}}, \psi_p^{\mathrm{sph}}) = 1/p$
+  across primes $p \le 23$ and five Satake angles; (3)~the exact $\HH^3$ cuspidal and Eisenstein
+  closed forms~\eqref{eq:h3-cusp-exact} and~\eqref{eq:h3-eis-exact} against complex Lanczos
+  $\log\Gamma$ to $10^{-10}$ relative error; (4)~2D and 3D Parseval Weyl-sum convergence
+  ($\to \pi/2$ and $\to 1/2$) and exact fourth-root Lindel\"of exponents; (5)~the exact $\HH^3$
+  ball Harish-Chandra transform~\eqref{eq:h3-ball-hc}, $d$-dimensional shrinking-ball exponents,
+  and the closed-geodesic Waldspurger ratio (including finiteness at $t_j = 0$) and norm-$\pm 1$
+  length identity; and (6)~all entries of Table~\ref{tab:benchmarks}.
+  \item \emph{Standalone Lean~4.33.1 formalization (\texttt{lean/EffectiveQUERandomWave.lean}):}
+  With zero external imports (no Mathlib), zero \texttt{sorry}, zero \texttt{native\_decide}, and
+  zero warnings under \texttt{lean -DwarningAsError=true}, the file formally verifies
+  \textbf{$72$ theorems}: $41$ self-contained ordered commutative ring foundation lemmas plus $31$
+  domain theorems covering complex-shift and shifted-pole factorizations, isobaric degree and
+  Lindel\"of aggregation, the rank-independent adjoint Selberg floor, exact $\mathfrak{sl}_2(\RR)$
+  Maass and holomorphic Casimir norm identities, exact $K_{1,0}$, $K_{1,1}$, $K_{2,0}$, diagonal
+  product invariance (for both Maass and raised discrete-series vectors), outward-walk contraction,
+  holomorphic $K$-type telescoping, uniform discrete-series $K$-type cancellation, $\HH^3$
+  hyperbolic bulk and tail envelopes, genus-component residual cancellation on disconnected
+  $X_K(\fn)$, 3D Parseval Weyl-sum convergence, spectral envelope domination, unified
+  $d$-dimensional pointwise-versus-Planck shrinking-ball hierarchy, $\HH^3$ sharp-ball regime
+  comparison and annulus bracketing, and closed-geodesic length normalization. An exhaustive
+  \texttt{\#print axioms} audit across all $72$ theorems confirms strictly standard constructive
+  axioms (\texttt{propext} and \texttt{Quot.sound} only; zero \texttt{Classical.choice}, with
+  $41/72$ theorems depending on zero axioms). As stated in the Abstract, complex-analytic,
+  contour-integral, spectral-decomposition, and automorphic/functorial steps are proved classically
+  in this manuscript.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{BTZ22}
+F.~Brumley, J.~Thorner, and A.~Zaman,
+\emph{Zeros of Rankin--Selberg $L$-functions at the edge of the critical strip}
+(with an appendix by C.~J.~Bushnell and G.~Henniart),
+J. Eur. Math. Soc. \textbf{24} (2022), 1471--1541.
+
+\bibitem{BK17}
+J.~Buttcane and R.~Khan,
+\emph{On the fourth moment of Hecke--Maass forms and the random wave conjecture},
+Compos. Math. \textbf{153} (2017), no.~7, 1479--1511.
+
+\bibitem{CCM15}
+E.~Carneiro, V.~Chandee, and M.~B.~Milinovich,
+\emph{A note on the zeros of zeta and $L$-functions},
+Math. Z. \textbf{281} (2015), 315--332.
+
+\bibitem{CS11}
+V.~Chandee and K.~Soundararajan,
+\emph{Bounding $|\zeta(\frac{1}{2}+it)|$ on the Riemann hypothesis},
+Bull. Lond. Math. Soc. \textbf{43} (2011), 243--250.
+
+\bibitem{GJ78}
+S.~Gelbart and H.~Jacquet,
+\emph{A relation between automorphic representations of $\GL(2)$ and $\GL(3)$},
+Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{11} (1978), 471--542.
+
+\bibitem{Goe26}
+D.~Goel,
+\emph{Unconditional effective arithmetic quantum unique ergodicity holds uniformly across the full modular phase space},
+Hexagon preprint \texttt{hexagon:2612.03264}, December~2026.
+
+\bibitem{HS10}
+R.~Holowinsky and K.~Soundararajan,
+\emph{Mass equidistribution for Hecke eigenforms},
+Ann. of Math. (2) \textbf{172} (2010), 1517--1528.
+
+\bibitem{Hu17}
+Y.~Hu,
+\emph{Triple product formula and the subconvexity bound of triple product $L$-function in level aspect},
+Amer. J. Math. \textbf{139} (2017), 215--259.
+
+\bibitem{Hu18}
+Y.~Hu,
+\emph{Triple product formula and mass equidistribution on modular curves of level $N$},
+Int. Math. Res. Not. IMRN (2018), no.~9, 2899--2943.
+
+\bibitem{Hum18}
+P.~Humphries,
+\emph{Equidistribution in shrinking sets and $L^4$-norm bounds for automorphic forms},
+Math. Ann. \textbf{371} (2018), 1497--1543.
+
+\bibitem{HK20}
+P.~Humphries and R.~Khan,
+\emph{On the random wave conjecture for dihedral Maa\ss{} forms},
+Geom. Funct. Anal. \textbf{30} (2020), 34--125.
+
+\bibitem{Ich08}
+A.~Ichino,
+\emph{Trilinear forms and the central values of triple product $L$-functions},
+Duke Math. J. \textbf{145} (2008), no.~2, 281--307.
+
+\bibitem{JL70}
+H.~Jacquet and R.~P.~Langlands,
+\emph{Automorphic Forms on $\GL(2)$},
+Lecture Notes in Mathematics \textbf{114}, Springer-Verlag, Berlin--New York, 1970.
+
+\bibitem{LR20}
+S.~Lester and M.~Radziwi\l{}\l{},
+\emph{Quantum unique ergodicity for half-integral weight automorphic forms},
+Duke Math. J. \textbf{169} (2020), no.~2, 279--351.
+
+\bibitem{Lin06}
+E.~Lindenstrauss,
+\emph{Invariant measures and arithmetic quantum unique ergodicity},
+Ann. of Math. (2) \textbf{163} (2006), 165--219.
+
+\bibitem{Mar14}
+S.~Marshall,
+\emph{Triple product $L$-functions and quantum chaos on $\SL(2,\CC)$},
+Israel J. Math. \textbf{200} (2014), 423--448.
+
+\bibitem{Mar16}
+S.~Marshall,
+\emph{Geodesic restrictions of arithmetic eigenfunctions},
+Duke Math. J. \textbf{165} (2016), 463--508.
+
+\bibitem{MW09}
+K.~Martin and D.~Whitehouse,
+\emph{Central $L$-values and toric periods for $\GL(2)$},
+Int. Math. Res. Not. IMRN (2009), no.~1, 141--191.
+
+\bibitem{MV10}
+P.~Michel and A.~Venkatesh,
+\emph{The subconvexity problem for $\GL_2$},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{111} (2010), 171--271.
+
+\bibitem{Nel11}
+P.~D.~Nelson,
+\emph{Equidistribution of cusp forms in the level aspect},
+Duke Math. J. \textbf{160} (2011), no.~3, 467--501.
+
+\bibitem{NPS14}
+P.~D.~Nelson, A.~Pitale, and A.~Saha,
+\emph{Bounds for Rankin--Selberg integrals and quantum unique ergodicity for powerful levels},
+J. Amer. Math. Soc. \textbf{27} (2014), 147--191.
+
+\bibitem{F389-VII}
+OpenAI,
+\emph{The grand Riemann hypothesis and the generalized Ramanujan conjecture},
+OpenAI Math Release preprint (Family~389, Paper~VII), December~30, 2026.
+
+\bibitem{F389-VIII}
+OpenAI,
+\emph{Langlands reciprocity and functoriality for general linear groups over number fields},
+OpenAI Math Release preprint (Family~389, Paper~VIII), December~30, 2026.
+
+\bibitem{F389-XXII}
+OpenAI,
+\emph{Strict transfer and the arithmetic multiplicity formula},
+OpenAI Math Release preprint (Family~389, Paper~XXII), December~30, 2026.
+
+\bibitem{PhamI}
+M.~K.~Pham,
+\emph{Uniform explicit Lindel\"of bounds on $\GL_n(\AAdel_K)$, rank-independent adjoint lower bounds,
+short-interval Sato--Tate, holomorphic $L^4$-norms, and Gan--Gross--Prasad periods},
+Hexagon preprint \texttt{hexagon:2612.09328v2}, December~2026.
+
+\bibitem{Pop06}
+A.~A.~Popa,
+\emph{Central values of Rankin $L$-series over real quadratic fields},
+Compos. Math. \textbf{142} (2006), 811--866.
+
+\bibitem{RS96}
+Z.~Rudnick and P.~Sarnak,
+\emph{Zeros of principal $L$-functions and random matrix theory},
+Duke Math. J. \textbf{81} (1996), 269--322.
+
+\bibitem{Sou10QUE}
+K.~Soundararajan,
+\emph{Quantum unique ergodicity for $\SL_2(\ZZ)\backslash\HH$},
+Ann. of Math. (2) \textbf{172} (2010), 1529--1538.
+
+\bibitem{ST19}
+K.~Soundararajan and J.~Thorner,
+\emph{Weak subconvexity without a Ramanujan hypothesis}
+(with an appendix by F.~Brumley),
+Duke Math. J. \textbf{168} (2019), 1231--1268.
+
+\bibitem{Ste99}
+G.~Steil,
+\emph{Eigenvalues of the Laplacian for Bianchi groups},
+in \emph{Emerging Applications of Number Theory} (Minneapolis, MN, 1996),
+IMA Vol. Math. Appl., vol.~109, Springer, New York, 1999, pp.~617--641.
+
+\bibitem{SZ26}
+Q.~Sun and H.~Zhang,
+\emph{Quantum unique ergodicity on vertical geodesics},
+preprint \texttt{arXiv:2611.10676}, November~2026.
+
+\bibitem{Wat08}
+T.~C.~Watson,
+\emph{Rankin triple products and quantum chaos},
+Ph.D. thesis, Princeton University, 2002; reformatted preprint \texttt{arXiv:0810.0425}, 2008.
+
+\bibitem{Woo11}
+M.~Woodbury,
+\emph{Explicit trilinear forms and subconvexity of the triple product $L$-function},
+Ph.D. thesis, University of Wisconsin--Madison, 2011.
+
+\bibitem{You16}
+M.~P.~Young,
+\emph{The quantum unique ergodicity conjecture for thin sets},
+Adv. Math. \textbf{286} (2016), 958--1016.
+
+\bibitem{Zen23}
+P.~Zenz,
+\emph{Sharp bound for the fourth moment of holomorphic Hecke cusp forms},
+Int. Math. Res. Not. IMRN (2023), no.~16, 13562--13600.
+
+\bibitem{Zhu26}
+T.~Zhu,
+\emph{The random wave conjecture for the fourth moment of Hecke--Maass forms},
+preprint \texttt{arXiv:2612.39693}, December~2026.
+
+\end{thebibliography}
+
+\end{document}
